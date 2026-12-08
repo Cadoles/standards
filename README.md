@@ -34,6 +34,10 @@ make lint test
 | [`schemas/`](schemas/) | JSON Schemas for rule files and for the `.github/cadoles.yml` manifest. |
 | [`docs/`](docs/) | Handbook pages, and rule pages generated in `docs/rules/`. |
 
+The site uses the [Cadoles Zensical theme](https://github.com/Cadoles/zensical-theme),
+installed from `requirements.txt`. While that repository is private, install
+it from a local clone instead: `pip install ../zensical-theme`.
+
 After changing a rule, regenerate its page with `make fmt`. `make serve`
 previews the documentation site locally, and `make help` lists all targets.
 

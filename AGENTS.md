@@ -14,7 +14,8 @@ conformance tool, the org-wide audit and the AI skills.
 - `docs/`: handbook pages. `docs/rules/` is generated from `rules/`.
 - `scripts/validate.py`: validates rules, profiles and the manifest.
 - `scripts/gen_docs.py`: generates `docs/rules/`.
-- `zensical.toml`: documentation site configuration.
+- `zensical.toml`: documentation site configuration. The look comes from
+  the `cadoles` theme (`Cadoles/zensical-theme`); do not add styling here.
 
 ## Commands
 
