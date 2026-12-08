@@ -1,0 +1,146 @@
+/* Cadoles theme for Zensical, after the Cadoles PDF documentation theme:
+   navy and blue from the logo, Bebas Neue headings, Roboto text. */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+:root {
+  --cadoles-navy: #123143;
+  --cadoles-navy-light: #1d4a63;
+  --cadoles-blue: #329aca;
+  --cadoles-blue-light: #5fb4dc;
+  --cadoles-blue-dark: #2479a3;
+  --cadoles-orange: #f59d45;
+  --cadoles-heading-font: "Bebas Neue", "Roboto", sans-serif;
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--cadoles-navy);
+  --md-primary-fg-color--light: var(--cadoles-navy-light);
+  --md-primary-fg-color--dark: #0b2230;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--cadoles-blue);
+  --md-accent-fg-color--transparent: rgba(50, 154, 202, 0.12);
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: rgba(255, 255, 255, 0.7);
+}
+
+[data-md-color-scheme="default"] {
+  --md-typeset-a-color: var(--cadoles-blue-dark);
+  --cadoles-heading-color: var(--cadoles-navy);
+  --cadoles-subheading-color: var(--cadoles-blue-dark);
+  --cadoles-rule-color: var(--cadoles-blue);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 202;
+  --md-typeset-a-color: var(--cadoles-blue-light);
+  --cadoles-heading-color: #ffffff;
+  --cadoles-subheading-color: var(--cadoles-blue-light);
+  --cadoles-rule-color: var(--cadoles-blue);
+}
+
+/* Header and navigation tabs in Cadoles navy, in both schemes. */
+.md-header,
+.md-tabs {
+  background-color: var(--cadoles-navy);
+  color: #ffffff;
+}
+
+.md-header__button.md-logo img {
+  height: 1.8rem;
+  width: auto;
+}
+
+.md-header__topic:first-child {
+  font-family: var(--cadoles-heading-font);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.md-search__form {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.md-search__form:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Headings */
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: var(--cadoles-heading-font);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.md-typeset h1 {
+  color: var(--cadoles-heading-color);
+  font-size: 2.4em;
+  line-height: 1.1;
+  margin-bottom: 0.8em;
+  padding-bottom: 0.2em;
+  border-bottom: 0.2rem solid var(--cadoles-rule-color);
+}
+
+.md-typeset h2 {
+  color: var(--cadoles-subheading-color);
+  font-size: 1.7em;
+  line-height: 1.15;
+  margin-top: 1.8em;
+  padding-bottom: 0.15em;
+  border-bottom: 0.1rem solid var(--cadoles-rule-color);
+}
+
+.md-typeset h3 {
+  color: var(--cadoles-subheading-color);
+  font-weight: 700;
+}
+
+.md-typeset strong {
+  color: var(--cadoles-heading-color);
+}
+
+/* Links */
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--cadoles-orange);
+}
+
+/* Tables, as in the PDF theme: framed cells and a tinted header row. */
+.md-typeset table:not([class]) {
+  border: 0.05rem solid var(--md-typeset-table-color);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: rgba(50, 154, 202, 0.12);
+  color: var(--cadoles-heading-color);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 0.05rem solid var(--md-typeset-table-color);
+}
+
+/* Blockquotes and admonitions use the Cadoles blue. */
+.md-typeset blockquote {
+  border-left-color: var(--cadoles-blue);
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--cadoles-blue);
+}
+
+/* Footer */
+.md-footer {
+  background-color: var(--cadoles-navy);
+}
+
+.md-footer-meta {
+  background-color: #0b2230;
+}
