@@ -16,8 +16,8 @@ deviations are visible and fixed, not forbidden.
 
 ## How rules are written
 
-Each rule lives in a YAML file under [`rules/`](../rules/), one file per
-domain, validated by [`schemas/rules.schema.json`](../schemas/rules.schema.json).
+Each rule lives in a YAML file under [`rules/`](https://github.com/Cadoles/standards/tree/main/rules), one file per
+domain, validated by [`schemas/rules.schema.json`](https://github.com/Cadoles/standards/blob/main/schemas/rules.schema.json).
 That file is the single source of truth: this documentation, the
 conformance tool, the org-wide audit and the AI skills all read it.
 
@@ -40,19 +40,19 @@ failures are warnings. `may` rules are informative.
 
 ## Domains
 
-| Prefix | Domain | File |
+| Prefix | Domain | Page |
 |---|---|---|
-| GEN | General | [general.yaml](../rules/general.yaml) |
-| ORG | Organization | [organization.yaml](../rules/organization.yaml) |
-| REPO | Repository | [repository.yaml](../rules/repository.yaml) |
-| GIT | Git and commits | [git.yaml](../rules/git.yaml) |
-| DOC | Documentation | [documentation.yaml](../rules/documentation.yaml) |
-| LIC | Licensing | [license.yaml](../rules/license.yaml) |
-| COMM | Community health | [community.yaml](../rules/community.yaml) |
-| SEC | Security | [security.yaml](../rules/security.yaml) |
-| CI | Continuous integration and releases | [ci.yaml](../rules/ci.yaml) |
-| DEV | Development | [development.yaml](../rules/development.yaml) |
-| AI | AI agents | [ai.yaml](../rules/ai.yaml) |
+| GEN | General | [general](rules/general.md) |
+| ORG | Organization | [organization](rules/organization.md) |
+| REPO | Repository | [repository](rules/repository.md) |
+| GIT | Git and commits | [git](rules/git.md) |
+| DOC | Documentation | [documentation](rules/documentation.md) |
+| LIC | Licensing | [license](rules/license.md) |
+| COMM | Community health | [community](rules/community.md) |
+| SEC | Security | [security](rules/security.md) |
+| CI | Continuous integration and releases | [ci](rules/ci.md) |
+| DEV | Development | [development](rules/development.md) |
+| AI | AI agents | [ai](rules/ai.md) |
 
 ## Enforcement layers
 

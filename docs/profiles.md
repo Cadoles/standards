@@ -1,7 +1,7 @@
 # Profiles
 
 Every repository declares its profile in `.github/cadoles.yml`
-(see [the manifest schema](../schemas/manifest.schema.json)). Rules use the
+(see [the manifest schema](https://github.com/Cadoles/standards/blob/main/schemas/manifest.schema.json)). Rules use the
 profile in their `applies_to` field to decide whether they apply.
 
 ```yaml
@@ -15,7 +15,7 @@ docs:
 exceptions: []
 ```
 
-The values are defined in [`profiles.yaml`](../profiles.yaml).
+The values are defined in [`profiles.yaml`](https://github.com/Cadoles/standards/blob/main/profiles.yaml).
 
 ## Types
 
@@ -38,7 +38,7 @@ The values are defined in [`profiles.yaml`](../profiles.yaml).
 | `maintenance` | Security and bug fixes only. Same rules as `stable`, and the README says so. |
 
 Archived repositories are outside the scope of conformance, except
-[REPO-011](../rules/repository.yaml).
+[REPO-011](rules/repository.md#repo-011).
 
 ## Visibility
 

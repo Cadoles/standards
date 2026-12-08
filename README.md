@@ -9,31 +9,41 @@ org-wide audit and the AI skills.
 ![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
 
 > [!WARNING]
-> Version 0, under review. Most rules are `proposed`, some are `draft`
-> pending [open decisions](docs/open-decisions.md).
+> Version 0, under review. All rules are `proposed`.
 
 ## Getting started
 
-Read the [overview](docs/index.md), then the rules of the domain you care
-about in [`rules/`](rules/).
+Read the rules on the documentation site at
+<https://cadoles.github.io/standards/> (published once the repository is
+public), or directly on GitHub: start with the [overview](docs/index.md),
+then the [rules](docs/rules/index.md).
 
-To check that the rule files are valid:
+To work on the rules, install the Python dependencies and run the checks:
 
 ```sh
-python3 scripts/validate.py
+pip install -r requirements.txt
+make lint test
 ```
 
 ## Usage
 
 | Path | Content |
 |---|---|
-| [`rules/`](rules/) | The rules, one YAML file per domain. |
+| [`rules/`](rules/) | The rules, one YAML file per domain. The single source of truth. |
 | [`profiles.yaml`](profiles.yaml) | Repository types, maturity levels and language profiles. |
 | [`schemas/`](schemas/) | JSON Schemas for rule files and for the `.github/cadoles.yml` manifest. |
-| [`docs/`](docs/) | Handbook: principles, profiles, exceptions, governance, open decisions. |
+| [`docs/`](docs/) | Handbook pages, and rule pages generated in `docs/rules/`. |
+
+After changing a rule, regenerate its page with `make fmt`. `make serve`
+previews the documentation site locally, and `make help` lists all targets.
 
 Planned additions: the conformance CLI, shared linter configurations under
-`configs/`, the org-wide audit workflow and the documentation site.
+`configs/` and the org-wide audit workflow.
+
+## Documentation
+
+<https://cadoles.github.io/standards/>, built with Zensical and published
+on GitHub Pages by the `docs` workflow.
 
 ## Contributing
 

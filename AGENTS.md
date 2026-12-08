@@ -11,12 +11,20 @@ conformance tool, the org-wide audit and the AI skills.
 - `rules/`: one YAML file per domain, validated by `schemas/rules.schema.json`.
 - `profiles.yaml`: repository types, maturity levels, language profiles.
 - `schemas/`: JSON Schemas for rule files and repository manifests.
-- `docs/`: handbook pages.
+- `docs/`: handbook pages. `docs/rules/` is generated from `rules/`.
 - `scripts/validate.py`: validates rules, profiles and the manifest.
+- `scripts/gen_docs.py`: generates `docs/rules/`.
+- `zensical.toml`: documentation site configuration.
 
 ## Commands
 
-- Validate everything: `python3 scripts/validate.py` (needs `pyyaml` and `jsonschema`).
+Dependencies: `pip install -r requirements.txt`.
+
+- `make fmt`: regenerate `docs/rules/` from `rules/`.
+- `make lint`: validate rules, profiles and the manifest.
+- `make test`: check that `docs/rules/` is up to date.
+- `make docs`: build the site into `site/` (strict mode).
+- `make serve`: preview the site locally.
 
 ## Conventions
 
@@ -26,11 +34,14 @@ conformance tool, the org-wide audit and the AI skills.
 - A rule that depends on an unresolved choice is `draft`, names it in
   `open_question`, and the choice is listed in `docs/open-decisions.md`.
 - Keep rules language-agnostic; language specifics go in `profiles.yaml`.
-- Run the validation script after every change to `rules/`, `profiles.yaml`
-  or `schemas/`.
+- After every change to `rules/`, `profiles.yaml` or `schemas/`, run
+  `make fmt lint test`.
+- Links from handbook pages to files outside `docs/` use absolute GitHub
+  URLs, so they work both on GitHub and on the site.
 
 ## Do not
 
+- Edit files in `docs/rules/` by hand: they are overwritten by `make fmt`.
 - Renumber or reuse rule ids.
 - Change a rule level or status without saying so in the pull request
   description: it changes what projects must do.
