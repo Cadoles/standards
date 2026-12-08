@@ -1,0 +1,147 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: development
+prefix: DEV
+title: Development
+description: >
+  Languages, tooling and code conventions. Language-specific details live in
+  the language profiles of profiles.yaml; rules here stay language-agnostic.
+rules:
+  - id: DEV-001
+    title: Languages have a profile
+    level: must
+    status: proposed
+    requirement: |
+      A project uses only languages that have an accepted profile in
+      `profiles.yaml`. Adding a language is a pull request to the standards
+      that provides its profile, its shared CI workflow, its linter
+      configuration and a template repository.
+      Shell scripts, Dockerfiles, YAML and Markdown are supporting languages
+      and need no profile.
+    rationale: |
+      Every language used in the organization has the same level of
+      tooling, CI and security checks, instead of each project improvising.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: languages
+    fix:
+      method: manual
+
+  - id: DEV-002
+    title: Standard task entry point
+    level: must
+    status: proposed
+    requirement: |
+      The repository exposes its development tasks through a `Makefile`
+      with at least these targets: `build`, `test`, `lint`, `fmt`, and
+      `docs` when the project has a documentation site. `make help` lists
+      the targets. The same names are used whatever the language.
+
+      The Makefile is used as a plain command runner, not as a build system.
+      Templates provide a starter Makefile with `.PHONY` declarations and a
+      self-documenting `help` target, so projects only fill in the commands.
+      Task, just and other task runners are not used.
+    rationale: |
+      Contributors, CI and AI agents use the same commands in every project,
+      regardless of the language.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: task-entrypoint
+    fix:
+      method: ai
+
+  - id: DEV-003
+    title: Canonical formatting
+    level: must
+    status: proposed
+    requirement: |
+      Code is formatted with the formatter of its language profile, and CI
+      fails on unformatted code.
+    rationale: No style discussions in reviews, no formatting noise in diffs.
+    check:
+      method: automated
+      layers: [ci]
+      checker: format
+    fix:
+      method: auto
+
+  - id: DEV-004
+    title: Shared linter configuration
+    level: must
+    status: proposed
+    requirement: |
+      Code passes the linter of its language profile using the shared
+      configuration from `configs/<language>/`. A project may only tighten
+      it; disabling a rule for a whole project is an exception (GEN-004).
+      Inline suppressions carry a justification comment.
+    rationale: Same quality bar across projects, and fixes to the config benefit all.
+    check:
+      method: automated
+      layers: [ci]
+      checker: lint
+    fix:
+      method: ai
+
+  - id: DEV-005
+    title: Supported toolchain versions
+    level: must
+    status: proposed
+    requirement: |
+      Projects build and test with the language versions listed in their
+      language profile, and declare the minimum version in the language's
+      standard place (for example the `go` directive in `go.mod`).
+    rationale: Projects stay on supported, patched toolchains.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: toolchain-version
+    fix:
+      method: auto
+
+  - id: DEV-006
+    title: Dependencies are locked
+    level: must
+    status: proposed
+    requirement: |
+      Lockfiles of the language profile are committed and up to date, and
+      CI installs dependencies from them without modifying them.
+    rationale: Reproducible builds, and dependency changes are visible in review.
+    check:
+      method: automated
+      layers: [ci]
+      checker: lockfiles
+    fix:
+      method: auto
+
+  - id: DEV-007
+    title: Tests run in CI
+    level: must
+    status: proposed
+    applies_to:
+      types: [library, service, cli, tooling]
+    requirement: |
+      The project has automated tests run by `make test` in CI. Coverage is
+      reported; the threshold, if any, is a project decision.
+    rationale: Tests are what make contributions safe to accept.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: tests
+    fix:
+      method: manual
+
+  - id: DEV-008
+    title: Local hooks are not a requirement
+    level: should-not
+    status: proposed
+    requirement: |
+      Projects do not require Git hooks (pre-commit, lefthook) to
+      contribute. Optional hooks may be provided as a convenience, and never
+      replace a CI check.
+    rationale: CI is the single source of truth; hooks are a convenience.
+    check:
+      method: manual
+      layers: [review]
+    fix:
+      method: manual

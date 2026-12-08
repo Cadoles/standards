@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: general
+prefix: GEN
+title: General
+description: Rules that apply to every repository and every contribution.
+rules:
+  - id: GEN-001
+    title: English is the working language
+    level: must
+    status: proposed
+    requirement: |
+      Everything written in a repository or on GitHub is in English: code,
+      identifiers, comments, commit messages, branch names, pull requests,
+      issues, reviews, documentation and agent instruction files.
+    rationale: |
+      Projects are public and open to contributors outside Cadoles. One
+      language keeps history, search and tooling consistent.
+    check:
+      method: ai
+      layers: [review, audit]
+      notes: The audit samples recent commits, issues and README content.
+    fix:
+      method: ai
+
+  - id: GEN-002
+    title: Documentation translations are optional and secondary
+    level: may
+    status: proposed
+    requirement: |
+      Documentation may also be provided in other languages, declared in
+      `docs.translations` of the manifest. English pages are the reference:
+      a translation never contains content missing from the English version,
+      and an outdated translation shows a notice linking to the English page.
+    rationale: |
+      Some audiences are mostly French-speaking. Translations help them
+      without fragmenting the source of truth.
+    check:
+      method: manual
+      layers: [review]
+    fix:
+      method: manual
+
+  - id: GEN-003
+    title: Repository manifest is present and valid
+    level: must
+    status: proposed
+    requirement: |
+      `.github/cadoles.yml` exists and validates against
+      `schemas/manifest.schema.json`. Its type, languages, maturity and
+      license reflect the repository. Changes to it go through normal
+      pull request review.
+    rationale: |
+      The manifest selects which rules apply and records approved
+      exceptions. Without it nothing else can be checked.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: manifest
+    fix:
+      method: ai
+      hint: The cadoles-audit skill infers type and languages and drafts the file.
+
+  - id: GEN-004
+    title: Exceptions are explicit, justified and time-boxed
+    level: must
+    status: proposed
+    requirement: |
+      A repository that cannot meet a rule declares an exception in its
+      manifest with the rule id, a reason, an optional scope and an expiry
+      date at most 12 months away. The exception is approved through the
+      normal review of the pull request that adds it. Expired exceptions
+      fail conformance. Exceptions to organization-scope rules are decided
+      by the organization owners and recorded in the standards repository
+      through the governance process.
+    rationale: |
+      Undocumented deviations become the norm. An expiry date forces the
+      exception to be reconsidered.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: exceptions
+    fix:
+      method: manual

@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: documentation
+prefix: DOC
+title: Documentation
+description: README, documentation site and changelog.
+rules:
+  - id: DOC-001
+    title: README has the required structure
+    level: must
+    status: proposed
+    requirement: |
+      `README.md` at the repository root contains, in this order:
+
+      1. A level-1 heading with the project name.
+      2. A one-paragraph description of what the project does and for whom.
+      3. Badges: CI status and license (DOC-002).
+      4. `## Getting started`: prerequisites and the shortest path to a
+         working result.
+      5. `## Usage`: main use cases, or a link to the documentation site.
+      6. `## Documentation`: link to the documentation site, when there is one.
+      7. `## Contributing`: link to the contributing guide.
+      8. `## License`: SPDX identifier of the license and link to `LICENSE`.
+
+      Other sections may be added between 5 and 7. Projects in `maintenance`
+      state it right after the description.
+    rationale: |
+      Newcomers find the same information in the same place in every
+      project. Fixed English headings make the structure checkable.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: readme-structure
+    fix:
+      method: ai
+      hint: The template README contains every section.
+
+  - id: DOC-002
+    title: README badges
+    level: must
+    status: proposed
+    requirement: |
+      The README shows a CI status badge for `main` and a license badge.
+      Public repositories also show the OpenSSF Scorecard badge (SEC-010).
+      Badges are on a single line, right below the description.
+    rationale: Gives the state of the project at a glance.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: readme-badges
+    fix:
+      method: auto
+
+  - id: DOC-003
+    title: README content quality
+    level: should
+    status: proposed
+    requirement: |
+      Commands in `Getting started` work as written on a fresh machine with
+      the listed prerequisites. The description is understandable without
+      knowledge of Cadoles internals.
+    rationale: Structure alone does not make a README useful.
+    check:
+      method: ai
+      layers: [review]
+    fix:
+      method: ai
+
+  - id: DOC-004
+    title: Markdown is linted
+    level: must
+    status: proposed
+    requirement: |
+      All Markdown files pass markdownlint with the shared configuration
+      from `configs/markdownlint.yaml`.
+    rationale: Consistent rendering on GitHub and on the documentation site.
+    check:
+      method: automated
+      layers: [ci]
+      checker: markdownlint
+    fix:
+      method: auto
+
+  - id: DOC-005
+    title: Links are not broken
+    level: should
+    status: proposed
+    requirement: |
+      Links in Markdown files and on the documentation site resolve.
+    rationale: Broken links are the first sign of an unmaintained project.
+    check:
+      method: automated
+      layers: [audit]
+      checker: links
+      notes: Run by the audit rather than on pull requests, to avoid flaky checks.
+    fix:
+      method: manual
+
+  - id: DOC-006
+    title: Documentation site with the shared tooling
+    level: must
+    status: proposed
+    applies_to:
+      types: [library, service, cli, docs, tooling]
+      maturity: [stable, maintenance]
+    requirement: |
+      User documentation lives in `docs/`, is built with Zensical through
+      the shared `docs` workflow of `Cadoles/actions`, and is published on
+      GitHub Pages at `https://cadoles.github.io/<repository>/`. Projects
+      do not carry their own documentation build configuration beyond the
+      fields the shared workflow accepts.
+    rationale: |
+      One tool and one look for every project, and no documentation
+      toolchain to maintain per repository.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: docs-site
+    fix:
+      method: auto
+    references:
+      - https://zensical.org/
+
+  - id: DOC-007
+    title: Documentation uses portable Markdown
+    level: must
+    status: proposed
+    requirement: |
+      Pages in `docs/` use CommonMark plus the extensions enabled by the
+      shared configuration (admonitions, tabs, code annotations, Mermaid).
+      No MDX, no templating, no tool-specific plugins.
+    rationale: |
+      Keeps the documentation readable on GitHub and makes a future change
+      of documentation tool a change of the shared workflow only.
+    check:
+      method: automated
+      layers: [ci]
+      checker: docs-portable
+    fix:
+      method: manual
+
+  - id: DOC-008
+    title: Changes are documented per release
+    level: must
+    status: proposed
+    applies_to:
+      maturity: [stable, maintenance]
+    requirement: |
+      Every release has notes listing changes grouped by type, generated
+      from the Conventional Commits history by the shared release workflow,
+      published as a GitHub Release, and highlighting breaking changes.
+    rationale: Users decide whether and how to upgrade from release notes.
+    check:
+      method: automated
+      layers: [audit]
+      checker: release-notes
+    fix:
+      method: auto

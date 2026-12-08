@@ -1,0 +1,117 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: community
+prefix: COMM
+title: Community health
+description: >
+  Code of conduct, contribution guide, support and issue templates. Default
+  files live in the public Cadoles/.github repository and are inherited by
+  every repository that does not define its own.
+rules:
+  - id: COMM-001
+    title: Organization code of conduct
+    level: must
+    status: proposed
+    requirement: |
+      Repositories use the organization code of conduct (Contributor
+      Covenant 2.1, inherited from `Cadoles/.github`) and do not define
+      their own `CODE_OF_CONDUCT.md`.
+    rationale: One code of conduct, one enforcement contact, everywhere.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: community-files
+    fix:
+      method: auto
+    references:
+      - https://www.contributor-covenant.org/version/2/1/code_of_conduct/
+
+  - id: COMM-002
+    title: Contributing guide
+    level: must
+    status: proposed
+    requirement: |
+      Repositories rely on the organization `CONTRIBUTING.md`. A repository
+      may add its own `CONTRIBUTING.md` only to add project-specific
+      information; it links to the organization guide and does not
+      contradict it.
+    rationale: |
+      Contributors learn the workflow once. Project guides stay short and
+      focused on what is really specific.
+    check:
+      method: ai
+      layers: [ci, review]
+      checker: community-files
+    fix:
+      method: ai
+
+  - id: COMM-003
+    title: Security policy
+    level: must
+    status: proposed
+    requirement: |
+      Repositories use the organization `SECURITY.md`, which describes the
+      private reporting channel and the handling process (SEC-001, SEC-003).
+      It states that handling is best effort, with no numeric timelines.
+      A repository may override it only to list supported versions or to
+      commit to explicit response timelines.
+    rationale: Reporters must find the private channel without searching.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: community-files
+    fix:
+      method: auto
+
+  - id: COMM-004
+    title: Issue forms and pull request template
+    level: must
+    status: proposed
+    requirement: |
+      Repositories use the organization issue forms (bug report, feature
+      request) and pull request template. Blank issues are disabled, and
+      the issue chooser links to the private vulnerability reporting form.
+      Repositories may add issue forms, not remove the shared ones.
+    rationale: |
+      Structured reports save triage time, and security reports are
+      steered away from public issues.
+    check:
+      method: automated
+      layers: [audit]
+      checker: community-files
+    fix:
+      method: auto
+
+  - id: COMM-005
+    title: Standard labels
+    level: must
+    status: proposed
+    requirement: |
+      Issue and pull request labels come from the standard set managed by
+      org-infra (types matching Conventional Commits, `good first issue`,
+      `help wanted`, `security`, `dependencies`, `conformance`, `breaking`).
+      Project-specific labels use a `area/` prefix.
+    rationale: Contributors and automation rely on labels meaning the same thing everywhere.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: labels
+    fix:
+      method: auto
+
+  - id: COMM-006
+    title: Issues get a first response
+    level: should
+    status: proposed
+    applies_to:
+      visibility: [public]
+      maturity: [stable, maintenance]
+    requirement: |
+      New issues and external pull requests receive a first human response
+      within 10 working days.
+    rationale: Unanswered contributions discourage contributors for good.
+    check:
+      method: automated
+      layers: [audit]
+      checker: response-time
+    fix:
+      method: manual

@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: organization
+prefix: ORG
+title: Organization
+description: >
+  Settings of the Cadoles GitHub organization itself. Checked once per audit
+  run, and managed as code in Cadoles/org-infra.
+rules:
+  - id: ORG-001
+    title: Organization settings are managed as code
+    level: must
+    status: proposed
+    applies_to:
+      scope: organization
+    requirement: |
+      Organization settings, teams, memberships, repositories, rulesets and
+      labels are declared in `Cadoles/org-infra` (OpenTofu) and changed
+      through pull requests. Manual changes in the GitHub UI are reverted by
+      the next apply, except during an incident, where they are back-ported
+      to org-infra within 5 working days.
+    rationale: |
+      Changes are reviewed, traceable and reproducible, and drift becomes
+      visible.
+    check:
+      method: automated
+      layers: [audit]
+      checker: tofu-drift
+      notes: The audit runs `tofu plan` and reports any drift.
+    fix:
+      method: manual
+
+  - id: ORG-002
+    title: Repositories are created through org-infra only
+    level: must
+    status: proposed
+    applies_to:
+      scope: organization
+    requirement: |
+      Members cannot create repositories from the GitHub UI. A new
+      repository is a pull request to org-infra declaring its name, type,
+      owning team and template.
+    rationale: |
+      Every repository starts with the right settings, rulesets, manifest
+      and files, instead of being fixed afterwards.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: org-settings
+    fix:
+      method: manual
+
+  - id: ORG-003
+    title: Two-factor authentication is required
+    level: must
+    status: proposed
+    applies_to:
+      scope: organization
+    requirement: |
+      The organization requires two-factor authentication for all members
+      and outside collaborators.
+    rationale: Account takeover is the cheapest way into the code base.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: org-settings
+    fix:
+      method: manual
+
+  - id: ORG-004
+    title: Access is granted through teams with least privilege
+    level: must
+    status: proposed
+    applies_to:
+      scope: organization
+    requirement: |
+      The base permission for members is `read`. Developers get `write` on
+      repositories through a single team containing every developer, which
+      lets them approve and merge any pull request. Admin access is limited
+      to organization owners. The developers team does not get `maintain`,
+      because repository settings are owned by org-infra (ORG-001).
+      Outside collaborators are allowed only with a documented reason in
+      org-infra and are reviewed every 6 months.
+    rationale: |
+      All code belongs to Cadoles and every developer can work on every
+      project. Team-based access is auditable and survives people joining
+      or leaving, and keeping settings out of reach avoids drift with
+      org-infra.
+    check:
+      method: automated
+      layers: [audit]
+      checker: org-access
+    fix:
+      method: manual
+
+  - id: ORG-005
+    title: Only approved GitHub Actions can run
+    level: must
+    status: proposed
+    applies_to:
+      scope: organization
+    requirement: |
+      The organization Actions policy allows actions created by GitHub,
+      actions in the `Cadoles` organization, and an explicit allowlist of
+      third-party actions maintained in org-infra. The policy requires
+      third-party actions to be pinned to a full commit SHA.
+    rationale: |
+      Every third-party action runs with access to the repository and its
+      tokens. The allowlist is the audited supply chain of the CI.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: org-actions-policy
+    fix:
+      method: manual
+
+  - id: ORG-006
+    title: Automation uses GitHub Apps, not personal tokens
+    level: must
+    status: proposed
+    applies_to:
+      scope: organization
+    requirement: |
+      Bots, audits and cross-repository automation authenticate with GitHub
+      Apps owned by the organization. Personal access tokens and shared
+      "bot" user accounts are not used in workflows or tooling.
+    rationale: |
+      Apps have scoped permissions, short-lived tokens and a clear identity,
+      and do not depend on one person's account.
+    check:
+      method: manual
+      layers: [review]
+    fix:
+      method: manual

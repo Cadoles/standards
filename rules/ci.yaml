@@ -1,0 +1,111 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: ci
+prefix: CI
+title: Continuous integration and releases
+description: How projects build, test and release, using the shared workflows of Cadoles/actions.
+rules:
+  - id: CI-001
+    title: GitHub Actions with shared workflows
+    level: must
+    status: proposed
+    requirement: |
+      CI runs on GitHub Actions. When `Cadoles/actions` provides a reusable
+      workflow for a task (conformance, language CI, docs, security,
+      release), the repository calls it instead of maintaining its own
+      copy. Developers are free to add and change workflows: project-specific
+      jobs are allowed in addition, and workflow files are not protected.
+      Removing or replacing a shared workflow is not blocked but reported by
+      the audit.
+    rationale: |
+      Fixes and hardening land once for every project, and the shared
+      workflows are the audited part of the CI.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: shared-workflows
+    fix:
+      method: auto
+
+  - id: CI-002
+    title: Required checks on pull requests
+    level: must
+    status: proposed
+    requirement: |
+      Pull requests to `main` run at least: conformance, lint, tests and
+      build, and these are required status checks in the `main` ruleset.
+    rationale: Nothing reaches `main` without passing the same gates.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: required-checks
+    fix:
+      method: auto
+
+  - id: CI-003
+    title: Shared workflows are referenced by major version
+    level: must
+    status: proposed
+    requirement: |
+      Repositories reference `Cadoles/actions` workflows by major tag
+      (`@v1`). `Cadoles/actions` publishes SemVer releases, moves the major
+      tag only through its release workflow, and protects its tags
+      (REPO-007).
+    rationale: |
+      Projects get fixes without churn, and breaking changes need a
+      deliberate upgrade. The tag is trusted because the repository is
+      controlled by the organization.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: shared-workflows
+    fix:
+      method: auto
+
+  - id: CI-004
+    title: Workflows are linted
+    level: must
+    status: proposed
+    requirement: Workflow files pass `actionlint`.
+    rationale: Catches broken expressions and typos before they reach `main`.
+    check:
+      method: automated
+      layers: [ci]
+      checker: workflow-lint
+    fix:
+      method: manual
+
+  - id: CI-005
+    title: Semantic versioning and automated releases
+    level: must
+    status: proposed
+    applies_to:
+      maturity: [stable, maintenance]
+    requirement: |
+      Releases follow Semantic Versioning, are tagged `vX.Y.Z`, and are
+      produced by the shared release workflow from the Conventional Commits
+      history, which computes the version, the tag and the release notes
+      (DOC-008). Releases are not created by hand.
+    rationale: Versions carry meaning, and releases are reproducible.
+    check:
+      method: automated
+      layers: [audit]
+      checker: releases
+    fix:
+      method: auto
+    references:
+      - https://semver.org/
+
+  - id: CI-006
+    title: CI is reproducible locally
+    level: must
+    status: proposed
+    requirement: |
+      CI jobs call the standard project tasks (DEV-002) rather than
+      inlining build logic, so that `lint`, `test` and `build` give the same
+      result locally and in CI.
+    rationale: Contributors can fix a failing check without guessing what CI does.
+    check:
+      method: ai
+      layers: [review]
+    fix:
+      method: ai

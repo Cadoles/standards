@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cadoles.github.io/standards/schemas/manifest.schema.json",
+  "title": "Cadoles repository manifest",
+  "description": "Lives at .github/cadoles.yml in every repository. Declares the profile used to select applicable rules, and the approved exceptions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["type", "languages", "maturity", "license"],
+  "properties": {
+    "standards": {
+      "type": "string",
+      "pattern": "^v[0-9]+$",
+      "description": "Major version of the standards the repository targets. Defaults to the latest."
+    },
+    "type": { "enum": ["library", "service", "cli", "docs", "infra", "tooling", "template"] },
+    "languages": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+      "description": "Each language must have a profile in profiles.yaml (DEV-001). Empty for repositories without code."
+    },
+    "maturity": { "enum": ["experimental", "stable", "maintenance"] },
+    "license": {
+      "type": "string",
+      "description": "SPDX identifier of the project license. Must match the LICENSE file."
+    },
+    "docs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "site": { "type": "boolean", "default": true },
+        "translations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z]{2}$" },
+          "description": "Optional extra documentation languages (ISO 639-1). English is always the reference."
+        }
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/exception" }
+    }
+  },
+  "$defs": {
+    "exception": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "reason", "expires"],
+      "properties": {
+        "rule": { "type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{3}$" },
+        "scope": {
+          "type": "string",
+          "description": "Narrows the exception, for example a dependency name or a path. Omitted means the whole rule."
+        },
+        "reason": { "type": "string", "minLength": 20 },
+        "issue": {
+          "type": "string",
+          "format": "uri",
+          "description": "Issue tracking the removal of the exception."
+        },
+        "expires": {
+          "type": "string",
+          "format": "date",
+          "description": "At most 12 months after approval. Expired exceptions fail conformance."
+        }
+      }
+    }
+  }
+}

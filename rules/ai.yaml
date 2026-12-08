@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: ai
+prefix: AI
+title: AI agents
+description: >
+  Agent instruction files (AGENTS.md, CLAUDE.md and similar), agent
+  configuration committed to repositories, and AI-assisted contributions.
+rules:
+  - id: AI-001
+    title: AGENTS.md describes the project for agents
+    level: must
+    status: proposed
+    applies_to:
+      maturity: [stable, maintenance]
+    requirement: |
+      `AGENTS.md` at the repository root contains:
+
+      - a short description of the project and its layout;
+      - the standard commands (DEV-002) and any prerequisite;
+      - project conventions not already enforced by linters;
+      - what agents must not do in this repository.
+
+      It stays under 200 lines and links to documentation instead of
+      copying it. Organization-wide conventions are not repeated: they come
+      from the shared skills of `Cadoles/agent-skills`.
+    rationale: |
+      AGENTS.md is the instruction format shared by most coding agents.
+      Short, project-specific files are followed better than long ones.
+    check:
+      method: ai
+      layers: [ci, review]
+      checker: agents-md
+      notes: Presence and size are automated; content quality is reviewed by the skill.
+    fix:
+      method: ai
+    references:
+      - https://agents.md/
+
+  - id: AI-002
+    title: Tool-specific files reference AGENTS.md
+    level: must
+    status: proposed
+    requirement: |
+      `CLAUDE.md`, `GEMINI.md`, `.github/copilot-instructions.md` and
+      similar files, when present, import or link `AGENTS.md` (for example
+      `@AGENTS.md` in `CLAUDE.md`) and contain only instructions specific
+      to that tool. They never duplicate AGENTS.md content.
+    rationale: One source of truth for agents, whatever tool contributors use.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: agent-files
+    fix:
+      method: auto
+
+  - id: AI-003
+    title: No sensitive information in agent files
+    level: must-not
+    status: proposed
+    requirement: |
+      Agent instruction files and committed agent configuration contain no
+      secrets, internal hostnames or URLs, customer names, or personal data.
+    rationale: These files are public and are also sent to third-party AI services.
+    check:
+      method: ai
+      layers: [ci, review]
+      checker: agent-files
+    fix:
+      method: ai
+
+  - id: AI-004
+    title: Personal agent settings are not committed
+    level: must-not
+    status: proposed
+    requirement: |
+      Personal agent files (`CLAUDE.local.md`, `.claude/settings.local.json`
+      and equivalents of other tools) are listed in `.gitignore` and never
+      committed. Shared settings (`.claude/settings.json`) may be committed
+      and do not grant unrestricted permissions such as `Bash(*)`.
+    rationale: Personal settings leak local paths and preferences, and broad permissions are unsafe for every contributor.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: agent-files
+    fix:
+      method: auto
+
+  - id: AI-005
+    title: Shared skills and MCP servers are vetted
+    level: should
+    status: proposed
+    requirement: |
+      Organization-wide skills and plugins come from `Cadoles/agent-skills`,
+      where they are reviewed like code. Project-specific skills live in the
+      repository (`.claude/skills/`) and go through normal review. MCP
+      servers configured in the repository (`.mcp.json`) come from the
+      allowlist in `Cadoles/agent-skills`.
+    rationale: Skills and MCP servers execute with the contributor's permissions.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: agent-files
+    fix:
+      method: manual
+
+  - id: AI-006
+    title: Humans are accountable for AI-assisted contributions
+    level: must
+    status: proposed
+    requirement: |
+      The person opening a pull request is its author and is accountable
+      for all of its content, whether written by hand or with AI
+      assistance. AI-assisted contributions meet the same rules, including
+      licensing (LIC-004) and sign-off (GIT-006). Disclosing AI assistance
+      is not required; contributors may mention it if they wish.
+    rationale: Review and licensing rely on a human who understands and vouches for the change.
+    check:
+      method: manual
+      layers: [review]
+    fix:
+      method: manual

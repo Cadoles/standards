@@ -1,0 +1,233 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: security
+prefix: SEC
+title: Security
+description: >
+  Vulnerability handling, supply chain and repository security features.
+  Several GitHub security features are free only on public repositories;
+  rules restricted to public visibility reflect the GitHub Free plan.
+rules:
+  - id: SEC-001
+    title: Private vulnerability reporting is enabled
+    level: must
+    status: proposed
+    applies_to:
+      visibility: [public]
+    requirement: |
+      Private vulnerability reporting is enabled, so vulnerabilities are
+      reported through a draft GitHub Security Advisory.
+    rationale: Gives reporters a private channel built into GitHub.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: security-settings
+    fix:
+      method: auto
+    references:
+      - https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository
+
+  - id: SEC-002
+    title: Vulnerabilities are never disclosed publicly before a fix
+    level: must-not
+    status: proposed
+    requirement: |
+      Vulnerabilities are not reported, discussed or fixed in public issues,
+      pull requests, discussions or commit messages before the advisory is
+      published. A maintainer who finds one in public hides the content,
+      moves it to a draft advisory and informs the reporter. Fixes are
+      developed in the advisory's temporary private fork.
+    rationale: Public disclosure before a fix exposes every user of the project.
+    check:
+      method: manual
+      layers: [review]
+    fix:
+      method: manual
+
+  - id: SEC-003
+    title: Vulnerability handling is best effort
+    level: should
+    status: proposed
+    requirement: |
+      Vulnerability reports receive a response and are handled within a
+      reasonable time, on a best-effort basis. Fixes are developed in the
+      advisory's temporary private fork, a CVE is requested through the
+      GitHub advisory when relevant, and the advisory is published with the
+      fixed release.
+
+      There are no organization-wide numeric timelines. A project that
+      gains real users (stable maturity, dependents, customers) may commit
+      to explicit timelines in its own `SECURITY.md` (COMM-003).
+    rationale: |
+      Most projects are small and have few or no users yet: numeric SLAs
+      would be promises nobody is in a position to keep. Commitments belong
+      to the projects that need them.
+    check:
+      method: automated
+      layers: [audit]
+      checker: advisory-timeline
+      notes: Informative only. The audit reports actual response and fix delays, without threshold.
+    fix:
+      method: manual
+
+  - id: SEC-004
+    title: Automated dependency updates
+    level: must
+    status: proposed
+    requirement: |
+      Dependabot alerts and security updates are enabled. Version updates
+      are configured in `.github/dependabot.yml` for every package ecosystem
+      of the repository, including `github-actions`, and `docker` when the
+      repository has Dockerfiles. Updates are grouped to limit noise, and a
+      cooldown delays proposals of brand-new versions. Renovate is not used.
+    rationale: |
+      Most vulnerabilities in a project come from outdated dependencies.
+      Dependabot is native to GitHub and needs no app to run. It has no
+      shared configuration, so the conformance tool generates
+      `.github/dependabot.yml` from the repository languages and keeps it
+      in sync.
+    check:
+      method: automated
+      layers: [github, ci, audit]
+      checker: dependency-updates
+    fix:
+      method: auto
+      hint: The conformance tool generates and updates `.github/dependabot.yml`.
+    references:
+      - https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+  - id: SEC-005
+    title: Secret scanning with push protection
+    level: must
+    status: proposed
+    applies_to:
+      visibility: [public]
+    requirement: Secret scanning and push protection are enabled.
+    rationale: Blocks leaked credentials before they reach history.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: security-settings
+    fix:
+      method: auto
+
+  - id: SEC-006
+    title: No secrets in the repository
+    level: must-not
+    status: proposed
+    requirement: |
+      No credentials, tokens, private keys or internal endpoints are
+      committed, including in history, tests and examples. Workflows read
+      secrets from GitHub environments or repository secrets.
+    rationale: Anything pushed to a public repository must be considered leaked.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: gitleaks
+    fix:
+      method: manual
+      hint: Rotate the secret first, then rewrite history if needed.
+
+  - id: SEC-007
+    title: Static analysis
+    level: must
+    status: proposed
+    applies_to:
+      visibility: [public]
+    requirement: |
+      CodeQL code scanning runs on pull requests and weekly on `main` for
+      every language it supports. Languages without CodeQL support use the
+      analyzer listed in their language profile.
+    rationale: Catches classes of vulnerabilities that review misses.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: code-scanning
+    fix:
+      method: auto
+      hint: The shared security workflow enables it.
+
+  - id: SEC-008
+    title: Known vulnerabilities in dependencies fail CI
+    level: must
+    status: proposed
+    requirement: |
+      CI runs the vulnerability scanner of each language profile (for
+      example `govulncheck` for Go) and fails on vulnerabilities reachable
+      from the project code.
+    rationale: Stops known-vulnerable code from being merged or released.
+    check:
+      method: automated
+      layers: [ci]
+      checker: vuln-scan
+    fix:
+      method: manual
+
+  - id: SEC-009
+    title: Workflows are hardened
+    level: must
+    status: proposed
+    requirement: |
+      GitHub Actions workflows:
+
+      - pin third-party actions to a full commit SHA, with the version in a
+        comment; `Cadoles/*` reusable workflows may use a major tag (CI-003);
+      - declare `permissions:` at the workflow level, defaulting to
+        `contents: read`, and widen them per job only;
+      - never check out or run pull request code in `pull_request_target`
+        or `workflow_run` triggers;
+      - never interpolate untrusted input (`github.event.*`) directly in
+        `run:` scripts;
+      - pass `zizmor` and `actionlint` without findings.
+    rationale: |
+      CI has write access to the repository and its secrets, which makes it
+      the most attractive target of the supply chain.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: workflow-security
+    fix:
+      method: ai
+    references:
+      - https://docs.zizmor.sh/
+      - https://github.com/rhysd/actionlint
+
+  - id: SEC-010
+    title: OpenSSF Scorecard
+    level: should
+    status: proposed
+    applies_to:
+      visibility: [public]
+    requirement: |
+      The shared Scorecard workflow runs weekly and publishes results.
+      Stable projects aim for a score of at least 7.
+    rationale: An external, comparable measure of security practices.
+    check:
+      method: automated
+      layers: [audit]
+      checker: scorecard
+    fix:
+      method: manual
+    references:
+      - https://scorecard.dev/
+
+  - id: SEC-011
+    title: Releases have provenance and an SBOM
+    level: must
+    status: proposed
+    applies_to:
+      types: [service, cli, library]
+      maturity: [stable, maintenance]
+    requirement: |
+      Release artifacts (binaries, archives, container images) are built in
+      CI by the shared release workflow, with a build provenance attestation
+      and an SPDX or CycloneDX SBOM attached to the GitHub Release. Container
+      images are pushed to `ghcr.io/cadoles/` and pin base images by digest.
+    rationale: Users can verify what they run and where it was built.
+    check:
+      method: automated
+      layers: [audit]
+      checker: release-attestations
+    fix:
+      method: auto
+    references:
+      - https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations

@@ -1,0 +1,139 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: license
+prefix: LIC
+title: Licensing
+description: >
+  Cadoles publishes free software under strong copyleft licenses. These
+  rules cover project licenses and the licenses of dependencies.
+rules:
+  - id: LIC-001
+    title: A LICENSE file is present
+    level: must
+    status: proposed
+    requirement: |
+      The repository root contains `LICENSE` with the full, unmodified text
+      of the project license, detected by GitHub as the license declared in
+      the manifest.
+    rationale: |
+      Without a license file, code is not free software: nobody may legally
+      use, modify or redistribute it.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: license-file
+    fix:
+      method: auto
+
+  - id: LIC-002
+    title: Approved project licenses
+    level: must
+    status: proposed
+    requirement: |
+      The project license is one of the following, always in its
+      `-or-later` variant so that projects can benefit from future versions
+      of the license:
+
+      - `AGPL-3.0-or-later`: default for `service` projects and any code
+        meant to run behind a network.
+      - `GPL-3.0-or-later`: default for `library`, `cli`, `infra`,
+        `tooling` and `template` projects.
+      - `CC-BY-SA-4.0`: for `docs` projects.
+
+      Any other license is an exception (GEN-004), for example
+      `LGPL-3.0-or-later` for a library meant for wide adoption.
+    rationale: |
+      Copyleft keeps derived work free. AGPL closes the network-service gap
+      of the GPL.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: license-allowed
+    fix:
+      method: manual
+
+  - id: LIC-003
+    title: Files carry SPDX headers
+    level: should
+    status: proposed
+    requirement: |
+      Source files start with `SPDX-FileCopyrightText` and
+      `SPDX-License-Identifier` comments, and the repository passes
+      `reuse lint` (REUSE 3.x). Files that cannot carry comments are
+      covered by `REUSE.toml`.
+    rationale: |
+      Licensing information survives when files are copied out of the
+      repository, and mixed-license repositories stay unambiguous.
+    check:
+      method: automated
+      layers: [ci]
+      checker: reuse
+    fix:
+      method: auto
+      hint: "`reuse annotate` adds the headers."
+    references:
+      - https://reuse.software/spec/
+
+  - id: LIC-004
+    title: Dependencies use compatible licenses
+    level: must
+    status: proposed
+    requirement: |
+      Every direct and transitive dependency uses a license from the
+      allowlist below, which are compatible with GPL-3.0 and AGPL-3.0.
+      Anything else, including unknown or missing licenses, requires an
+      exception scoped to that dependency.
+
+      Allowed: `0BSD`, `MIT`, `MIT-0`, `ISC`, `BSD-2-Clause`,
+      `BSD-3-Clause`, `Apache-2.0`, `Zlib`, `Unlicense`, `CC0-1.0`,
+      `MPL-2.0`, `LGPL-2.1-or-later`, `LGPL-3.0-only`, `LGPL-3.0-or-later`,
+      `GPL-2.0-or-later`, `GPL-3.0-only`, `GPL-3.0-or-later`,
+      `AGPL-3.0-only`, `AGPL-3.0-or-later`.
+
+      AGPL dependencies in a project that is not AGPL are allowed but
+      reported for review, because they extend network copyleft to the
+      combined work.
+    rationale: |
+      An incompatible dependency makes the project impossible to distribute
+      legally. Note that `GPL-2.0-only` is not compatible with GPL-3.0.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: dependency-licenses
+      notes: >
+        Pull requests use GitHub dependency-review-action with
+        allow-licenses; the audit reads the dependency graph SBOM. Both are
+        language-agnostic.
+    fix:
+      method: manual
+
+  - id: LIC-005
+    title: Non-free dependencies are forbidden
+    level: must-not
+    status: proposed
+    requirement: |
+      No dependency, vendored code or bundled asset uses a non-free or
+      source-available license (for example SSPL, BUSL, Elastic License,
+      Commons Clause, or any non-commercial clause). No exception is
+      possible.
+    rationale: Incompatible with free software distribution under any terms.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: dependency-licenses
+    fix:
+      method: manual
+
+  - id: LIC-006
+    title: Third-party code keeps its notices
+    level: must
+    status: proposed
+    requirement: |
+      Code copied or vendored from another project keeps its original
+      copyright and license notices, and is declared in `REUSE.toml` or
+      with SPDX headers.
+    rationale: Required by virtually every free software license.
+    check:
+      method: manual
+      layers: [review]
+    fix:
+      method: manual

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cadoles.github.io/standards/schemas/rules.schema.json",
+  "title": "Cadoles standards rule file",
+  "description": "One file per domain under rules/. Each rule is the single source of truth for documentation, CI checks, the org audit and AI skills.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["domain", "prefix", "title", "description", "rules"],
+  "properties": {
+    "domain": { "type": "string", "pattern": "^[a-z][a-z-]*$" },
+    "prefix": { "type": "string", "pattern": "^[A-Z]{2,5}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string", "minLength": 1 },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "level", "status", "requirement", "rationale", "check", "fix"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Z]{2,5}-[0-9]{3}$",
+          "description": "Stable identifier. Never reused, even after the rule is removed."
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "level": {
+          "enum": ["must", "must-not", "should", "should-not", "may"],
+          "description": "RFC 2119 keyword. must and must-not block conformance, should and should-not produce warnings, may is informative."
+        },
+        "status": {
+          "enum": ["draft", "proposed", "accepted", "deprecated"],
+          "description": "draft: depends on an open decision. proposed: written, awaiting review. accepted: in force. deprecated: kept for history, no longer checked."
+        },
+        "applies_to": { "$ref": "#/$defs/applies_to" },
+        "requirement": { "type": "string", "minLength": 1, "description": "What a conformant repository looks like. Markdown." },
+        "rationale": { "type": "string", "minLength": 1, "description": "Why the rule exists. Markdown." },
+        "check": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "layers"],
+          "properties": {
+            "method": {
+              "enum": ["automated", "ai", "manual"],
+              "description": "automated: a deterministic check exists or can exist. ai: needs judgement, handled by the cadoles-audit skill. manual: human review only."
+            },
+            "layers": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": { "enum": ["github", "ci", "audit", "review"] },
+              "description": "github: enforced natively by GitHub settings or rulesets managed in org-infra. ci: checked on every pull request. audit: checked by the periodic org-wide audit. review: checked by humans or the AI skill."
+            },
+            "checker": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]*$",
+              "description": "Identifier of the check implementation in the conformance tool."
+            },
+            "notes": { "type": "string" }
+          }
+        },
+        "fix": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method"],
+          "properties": {
+            "method": {
+              "enum": ["auto", "ai", "manual"],
+              "description": "auto: the conformance tool can fix it (--fix). ai: the cadoles-audit skill can propose a fix. manual: a human must act."
+            },
+            "hint": { "type": "string" }
+          }
+        },
+        "enforced_from": {
+          "type": "string",
+          "format": "date",
+          "description": "Before this date a failing must rule is reported as a warning. Gives projects a grace period."
+        },
+        "open_question": {
+          "type": "string",
+          "description": "Decision blocking a draft rule. See docs/open-decisions.md."
+        },
+        "references": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "draft" } } },
+          "then": { "required": ["open_question"] }
+        }
+      ]
+    },
+    "applies_to": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Omitted keys mean every value. The rule applies when all listed keys match the repository manifest.",
+      "properties": {
+        "scope": {
+          "enum": ["repository", "organization"],
+          "default": "repository",
+          "description": "organization rules are checked once against the org settings, not per repository."
+        },
+        "types": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["library", "service", "cli", "docs", "infra", "tooling", "template"] }
+        },
+        "languages": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        },
+        "maturity": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["experimental", "stable", "maintenance"] }
+        },
+        "visibility": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "enum": ["public", "private"] }
+        }
+      }
+    }
+  }
+}

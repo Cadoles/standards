@@ -1,0 +1,199 @@
+# yaml-language-server: $schema=../schemas/rules.schema.json
+domain: repository
+prefix: REPO
+title: Repository
+description: >
+  Repository settings and layout. Settings are applied by org-infra; files
+  are provided by templates and kept in sync by the conformance tool.
+rules:
+  - id: REPO-001
+    title: Repository naming
+    level: must
+    status: proposed
+    requirement: |
+      The repository name is lowercase kebab-case (`^[a-z0-9]+(-[a-z0-9]+)*$`),
+      describes the project, and does not repeat the organization name.
+      Organization repositories `.github` and `cadoles.github.io` are exempt.
+    rationale: Predictable names make repositories, packages and URLs consistent.
+    check:
+      method: automated
+      layers: [audit]
+      checker: repo-name
+    fix:
+      method: manual
+
+  - id: REPO-002
+    title: Description and topics are set
+    level: must
+    status: proposed
+    requirement: |
+      The repository has a one-sentence description and topics including
+      its type and its languages.
+    rationale: They are what people see first in the organization listing and in search.
+    check:
+      method: automated
+      layers: [audit]
+      checker: repo-metadata
+    fix:
+      method: auto
+      hint: org-infra sets topics from the manifest.
+
+  - id: REPO-003
+    title: Default branch is main
+    level: must
+    status: proposed
+    requirement: The default branch is named `main`.
+    rationale: One convention across repositories, tooling and documentation.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: repo-settings
+    fix:
+      method: auto
+
+  - id: REPO-004
+    title: Squash merge only
+    level: must
+    status: proposed
+    requirement: |
+      Only squash merging is enabled. The squash commit uses the pull request
+      title and description. Head branches are deleted automatically after
+      merge.
+    rationale: |
+      One commit per change keeps `main` readable and makes the pull request
+      title the commit message, which GIT-001 then checks in a single place.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: repo-settings
+    fix:
+      method: auto
+
+  - id: REPO-005
+    title: Default branch is protected by a ruleset
+    level: must
+    status: proposed
+    applies_to:
+      visibility: [public]
+    requirement: |
+      A repository ruleset managed by org-infra protects `main`:
+      changes go through pull requests, required status checks pass
+      (CI-002), commits are signed (GIT-003), history is linear, force
+      pushes and deletion are blocked. Only the org-infra GitHub App may
+      bypass it.
+    rationale: |
+      This is the only layer that actually prevents a change instead of
+      reporting it. On the GitHub Free plan rulesets are enforced on public
+      repositories only, hence the visibility restriction.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: ruleset-main
+    fix:
+      method: auto
+    references:
+      - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+
+  - id: REPO-006
+    title: Pull requests are reviewed
+    level: must
+    status: proposed
+    applies_to:
+      visibility: [public]
+      maturity: [stable, maintenance]
+    requirement: |
+      The `main` ruleset requires one approving review from someone other
+      than the author, and dismisses approvals when new commits are pushed.
+      Projects may require more.
+    rationale: A second pair of eyes is the main quality and security control.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: ruleset-main
+    fix:
+      method: auto
+
+  - id: REPO-007
+    title: Release tags are protected
+    level: must
+    status: proposed
+    applies_to:
+      visibility: [public]
+    requirement: |
+      A tag ruleset protects `v*` tags: only the release workflow or
+      maintainers can create them, and they cannot be moved or deleted.
+    rationale: Tags identify what users install. Moving one silently changes a release.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: ruleset-tags
+    fix:
+      method: auto
+
+  - id: REPO-008
+    title: CODEOWNERS is present
+    level: must
+    status: proposed
+    requirement: |
+      `.github/CODEOWNERS` names one or more maintainers of the project,
+      directly by GitHub login (not by team), for every path. No file is
+      reserved to a specific group: any developer of the organization may
+      approve and merge any pull request.
+    rationale: |
+      Reviews are requested automatically from the people who know the
+      project, and newcomers see at once whom to ask.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: codeowners
+    fix:
+      method: auto
+
+  - id: REPO-009
+    title: Standard housekeeping files
+    level: must
+    status: proposed
+    requirement: |
+      The repository has a `.gitignore` adapted to its languages and an
+      `.editorconfig` derived from the template one.
+    rationale: Avoids committed artifacts and editor-dependent formatting noise.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: files-present
+    fix:
+      method: auto
+
+  - id: REPO-010
+    title: No binary artifacts or generated build output
+    level: must-not
+    status: proposed
+    requirement: |
+      The repository does not contain compiled binaries, archives or build
+      output. Test fixtures and documentation images are allowed.
+    rationale: |
+      Binaries cannot be reviewed and are a classic supply-chain attack
+      vector. Releases carry built artifacts instead.
+    check:
+      method: automated
+      layers: [ci, audit]
+      checker: binary-artifacts
+      notes: Also reported by OpenSSF Scorecard (Binary-Artifacts).
+    fix:
+      method: manual
+
+  - id: REPO-011
+    title: Archived repositories say so
+    level: must
+    status: proposed
+    requirement: |
+      Before a repository is archived, its README starts with a notice
+      stating that it is no longer maintained and pointing to a replacement
+      if there is one. The manifest is no longer required once archived.
+    rationale: Archived projects stay visible and must not look abandoned by accident.
+    check:
+      method: automated
+      layers: [audit]
+      checker: archive-notice
+    fix:
+      method: ai

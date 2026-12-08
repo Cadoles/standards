@@ -1,0 +1,50 @@
+# Repository profiles. A repository picks one type, one maturity and its
+# languages in .github/cadoles.yml; rules use them in applies_to.
+
+types:
+  library:
+    description: Code meant to be imported by other projects.
+  service:
+    description: A program running as a network service (API, web app, daemon).
+  cli:
+    description: A command-line tool or desktop program distributed as a binary or package.
+  docs:
+    description: Documentation only, no shipped code.
+  infra:
+    description: Infrastructure as code, deployment manifests, Helm charts.
+  tooling:
+    description: Organization tooling (standards, shared actions, agent skills, org-infra).
+  template:
+    description: A repository used to bootstrap new projects.
+
+maturity:
+  experimental:
+    description: >
+      Exploration or prototype. No stability promise, no release required.
+      Only rules without a maturity restriction apply.
+  stable:
+    description: >
+      Released and supported. The full rule set applies.
+  maintenance:
+    description: >
+      Security and bug fixes only, no new features. Same rules as stable.
+      The README states the maintenance status.
+
+# A language can be used in a project only once its profile exists here
+# (DEV-001). Adding a language is a pull request to this file that also
+# provides the shared CI workflow, the linter configuration and a template.
+languages:
+  go:
+    status: accepted
+    versions: >
+      The two latest minor releases of Go. The go directive in go.mod is at
+      most the oldest supported release.
+    formatter: gofmt
+    linter:
+      tool: golangci-lint
+      config: configs/go/.golangci.yml
+    vulnerability_scanner: govulncheck
+    codeql: true
+    lockfiles: [go.sum]
+    ci_workflow: Cadoles/actions/.github/workflows/ci-go.yml
+    template: Cadoles/template-go
