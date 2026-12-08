@@ -31,8 +31,8 @@ A project uses only languages that have an accepted profile in
 `profiles.yaml`. Adding a language is a pull request to the standards
 that provides its profile, its shared CI workflow, its linter
 configuration and a template repository.
-Shell scripts, Dockerfiles, YAML and Markdown are supporting languages
-and need no profile.
+Shell scripts, Dockerfiles, YAML, TOML, Markdown, CSS and HTML
+templates are supporting languages and need no profile.
 
 **Rationale.** Every language used in the organization has the same level of
 tooling, CI and security checks, instead of each project improvising.

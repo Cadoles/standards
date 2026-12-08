@@ -155,3 +155,28 @@ rules:
       checker: release-notes
     fix:
       method: auto
+
+  - id: DOC-009
+    title: Documentation sites use the Cadoles theme by default
+    level: may
+    status: proposed
+    applies_to:
+      types: [library, service, cli, docs, tooling]
+    requirement: |
+      Documentation sites use the Cadoles Zensical theme
+      (`Cadoles/zensical-theme`, selected with `name = "cadoles"` in
+      `[project.theme]`). Templates and the shared `docs` workflow set it
+      up by default. A project may override any theme setting, or remove
+      the line to use another theme, without declaring an exception.
+    rationale: |
+      A shared look makes Cadoles projects recognizable, without forcing it
+      on projects that need their own identity.
+    check:
+      method: automated
+      layers: [audit]
+      checker: docs-theme
+      notes: Informative only. The audit lists which sites use the theme.
+    fix:
+      method: auto
+    references:
+      - https://github.com/Cadoles/zensical-theme

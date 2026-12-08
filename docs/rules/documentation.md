@@ -14,6 +14,7 @@ README, documentation site and changelog.
 | [DOC-006](#doc-006) | Documentation site with the shared tooling | MUST | Repositories with types: library, service, cli, docs, tooling; maturity: stable, maintenance |
 | [DOC-007](#doc-007) | Documentation uses portable Markdown | MUST | All repositories |
 | [DOC-008](#doc-008) | Changes are documented per release | MUST | Repositories with maturity: stable, maintenance |
+| [DOC-009](#doc-009) | Documentation sites use the Cadoles theme by default | MAY | Repositories with types: library, service, cli, docs, tooling |
 
 <a id="doc-001"></a>
 
@@ -179,3 +180,30 @@ from the Conventional Commits history by the shared release workflow,
 published as a GitHub Release, and highlighting breaking changes.
 
 **Rationale.** Users decide whether and how to upgrade from release notes.
+
+<a id="doc-009"></a>
+
+## DOC-009: Documentation sites use the Cadoles theme by default
+
+| Property | Value |
+|---|---|
+| Level | **MAY** |
+| Status | proposed |
+| Applies to | Repositories with types: library, service, cli, docs, tooling |
+| Checked by | automated (org audit), checker `docs-theme` |
+| Fix | auto |
+
+Documentation sites use the Cadoles Zensical theme
+(`Cadoles/zensical-theme`, selected with `name = "cadoles"` in
+`[project.theme]`). Templates and the shared `docs` workflow set it
+up by default. A project may override any theme setting, or remove
+the line to use another theme, without declaring an exception.
+
+**Rationale.** A shared look makes Cadoles projects recognizable, without forcing it
+on projects that need their own identity.
+
+**Check notes.** Informative only. The audit lists which sites use the theme.
+
+**References.**
+
+- <https://github.com/Cadoles/zensical-theme>
