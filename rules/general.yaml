@@ -74,20 +74,32 @@ rules:
         to narrow its scope or declare an exception.
 
   - id: GEN-004
-    title: Exceptions are explicit, justified and time-boxed
+    title: Exceptions are explicit, justified and kept current
     level: must
     status: proposed
     requirement: |
       A repository that cannot meet a rule declares an exception in its
-      manifest with the rule id, a reason, an optional scope and an expiry
-      date at most 12 months away. The exception is approved through the
-      normal review of the pull request that adds it. Expired exceptions
-      fail conformance. Exceptions to organization-scope rules are decided
-      by the organization owners and recorded in the standards repository
-      through the governance process.
+      manifest with the rule id and a reason. The exception is approved
+      through the normal review of the pull request that adds it.
+
+      An exception either has an expiry date at most 12 months away, or is
+      narrowed by a scope (a dependency, a path, a setting). An exception
+      to a whole rule always has an expiry date. Expired exceptions fail
+      conformance, and so do exceptions that no longer match anything:
+      their scope is gone, or the rule passes without them.
+
+      Exceptions without an expiry date are reviewed again when the rule
+      they waive changes in a major version of the standards.
+
+      Exceptions to organization-scope rules are decided by the
+      organization owners and recorded in the standards repository through
+      the governance process.
     rationale: |
-      Undocumented deviations become the norm. An expiry date forces the
-      exception to be reconsidered.
+      Undocumented deviations become the norm. Some deviations are
+      temporary and need a date that forces them to be reconsidered;
+      others last as long as their cause, such as a dependency, and
+      renewing them every year would only copy the same reason. Detecting
+      unused exceptions keeps both kinds current.
     check:
       method: automated
       layers: [ci, audit]

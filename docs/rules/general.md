@@ -9,7 +9,7 @@ Rules that apply to every repository and every contribution.
 | [GEN-001](#gen-001) | English is the working language | MUST | All repositories |
 | [GEN-002](#gen-002) | Documentation translations are optional and secondary | MAY | All repositories |
 | [GEN-003](#gen-003) | Repository manifest is valid when present | MUST | All repositories |
-| [GEN-004](#gen-004) | Exceptions are explicit, justified and time-boxed | MUST | All repositories |
+| [GEN-004](#gen-004) | Exceptions are explicit, justified and kept current | MUST | All repositories |
 
 <a id="gen-001"></a>
 
@@ -88,7 +88,7 @@ to narrow its scope or declare an exception.
 
 <a id="gen-004"></a>
 
-## GEN-004: Exceptions are explicit, justified and time-boxed
+## GEN-004: Exceptions are explicit, justified and kept current
 
 | Property | Value |
 |---|---|
@@ -99,12 +99,24 @@ to narrow its scope or declare an exception.
 | Fix | manual |
 
 A repository that cannot meet a rule declares an exception in its
-manifest with the rule id, a reason, an optional scope and an expiry
-date at most 12 months away. The exception is approved through the
-normal review of the pull request that adds it. Expired exceptions
-fail conformance. Exceptions to organization-scope rules are decided
-by the organization owners and recorded in the standards repository
-through the governance process.
+manifest with the rule id and a reason. The exception is approved
+through the normal review of the pull request that adds it.
 
-**Rationale.** Undocumented deviations become the norm. An expiry date forces the
-exception to be reconsidered.
+An exception either has an expiry date at most 12 months away, or is
+narrowed by a scope (a dependency, a path, a setting). An exception
+to a whole rule always has an expiry date. Expired exceptions fail
+conformance, and so do exceptions that no longer match anything:
+their scope is gone, or the rule passes without them.
+
+Exceptions without an expiry date are reviewed again when the rule
+they waive changes in a major version of the standards.
+
+Exceptions to organization-scope rules are decided by the
+organization owners and recorded in the standards repository through
+the governance process.
+
+**Rationale.** Undocumented deviations become the norm. Some deviations are
+temporary and need a date that forces them to be reconsidered;
+others last as long as their cause, such as a dependency, and
+renewing them every year would only copy the same reason. Detecting
+unused exceptions keeps both kinds current.

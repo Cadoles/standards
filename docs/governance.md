@@ -35,6 +35,9 @@ major version as soon as it is released.
 The audit tells each repository which rules will start failing and when, so
 grace periods are visible well before they end.
 
+When a major version changes a rule, repositories with an exception to it
+and no `expires` review that exception before moving to the new version.
+
 ## Rolling out
 
 When a rule becomes `accepted`, the audit opens or updates a conformance

@@ -69,7 +69,8 @@ def check_manifest(v: Draft202012Validator, manifest: dict, rules: dict, languag
     for exc in manifest.get("exceptions", []):
         if exc["rule"] not in rules:
             errors.append(f"{label}: exception for unknown rule {exc['rule']}")
-        errors += check_date(exc["expires"], f"{label}: exception {exc['rule']} expires")
+        if "expires" in exc:
+            errors += check_date(exc["expires"], f"{label}: exception {exc['rule']} expires")
     return errors
 
 

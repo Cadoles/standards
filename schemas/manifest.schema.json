@@ -61,7 +61,8 @@
     "exception": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["rule", "reason", "expires"],
+      "required": ["rule", "reason"],
+      "anyOf": [{ "required": ["expires"] }, { "required": ["scope"] }],
       "properties": {
         "rule": { "type": "string", "pattern": "^[A-Z]{2,5}-[0-9]{3}$" },
         "scope": {
@@ -77,7 +78,7 @@
         "expires": {
           "type": "string",
           "format": "date",
-          "description": "At most 12 months after approval. Expired exceptions fail conformance."
+          "description": "At most 12 months after approval. Expired exceptions fail conformance. Optional when scope is set."
         }
       }
     }
