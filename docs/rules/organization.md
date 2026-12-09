@@ -28,8 +28,9 @@ Settings of the Cadoles GitHub organization itself. Checked once per audit run, 
 Organization settings, teams, memberships, repositories, rulesets and
 labels are declared in `Cadoles/org-infra` (OpenTofu) and changed
 through pull requests. Manual changes in the GitHub UI are reverted by
-the next apply, except during an incident, where they are back-ported
-to org-infra within 5 working days.
+the next apply. During an incident, a manual change is allowed and is
+then back-ported to org-infra, so that the next apply does not revert
+it.
 
 **Rationale.** Changes are reviewed, traceable and reproducible, and drift becomes
 visible.
