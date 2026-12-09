@@ -74,7 +74,8 @@ are squashed.
 
 Every commit pushed to GitHub is signed and shown as Verified. SSH
 signing is the recommended method; GPG and S/MIME are accepted.
-Contributors enable vigilant mode on their account.
+Contributors enable vigilant mode on their account. History imported
+from another forge is exempt ([REPO-012](repository.md#repo-012)).
 
 **Rationale.** A signature proves that a commit comes from the account it claims,
 which author metadata alone does not.
@@ -100,6 +101,7 @@ which author metadata alone does not.
 The author and committer email of every commit is a verified email of
 the contributor's GitHub account, or its `noreply` address. Each
 person uses a personal account; shared accounts are forbidden.
+History imported from another forge is exempt ([REPO-012](repository.md#repo-012)).
 
 **Rationale.** Every change is attributable to a person, which is needed for review,
 licensing and incident response.
@@ -139,7 +141,8 @@ Dependency bots keep their own naming.
 Every commit carries a `Signed-off-by:` trailer certifying the
 Developer Certificate of Origin 1.1 (`git commit -s`), with the name
 and email of the commit author. No CLA is required: contributions are
-accepted under the project license.
+accepted under the project license. History imported from another
+forge is exempt ([REPO-012](repository.md#repo-012)).
 
 **Rationale.** Contributors certify they have the right to submit their code under
 the project license, which protects the copyleft licensing.

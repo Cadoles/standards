@@ -7,7 +7,7 @@ Settings of the Cadoles GitHub organization itself. Checked once per audit run, 
 | Rule | Title | Level | Applies to |
 |---|---|---|---|
 | [ORG-001](#org-001) | Organization settings are managed as code | MUST | The organization |
-| [ORG-002](#org-002) | Repositories are created through org-infra only | MUST | The organization |
+| [ORG-002](#org-002) | Repositories are created or imported through org-infra only | MUST | The organization |
 | [ORG-003](#org-003) | Two-factor authentication is required | MUST | The organization |
 | [ORG-004](#org-004) | Access is granted through teams with least privilege | MUST | The organization |
 | [ORG-005](#org-005) | Only approved GitHub Actions can run | MUST | The organization |
@@ -39,7 +39,7 @@ visible.
 
 <a id="org-002"></a>
 
-## ORG-002: Repositories are created through org-infra only
+## ORG-002: Repositories are created or imported through org-infra only
 
 | Property | Value |
 |---|---|
@@ -49,9 +49,11 @@ visible.
 | Checked by | automated (GitHub settings, org audit), checker `org-settings` |
 | Fix | manual |
 
-Members cannot create repositories from the GitHub UI. A new
-repository is a pull request to org-infra declaring its name, type,
-maturity, owning team and template. org-infra defines the custom
+Members cannot create repositories from the GitHub UI. A new or
+imported repository is a pull request to org-infra declaring its
+name, type, maturity, owning team and either its template or, for a
+repository imported from another forge, its origin ([REPO-012](repository.md#repo-012)).
+org-infra defines the custom
 properties of the organization and applies the type and maturity to
 each repository ([GEN-005](general.md#gen-005)).
 

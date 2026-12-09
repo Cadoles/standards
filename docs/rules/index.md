@@ -2,7 +2,7 @@
 
 # Rules
 
-82 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+84 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -23,7 +23,7 @@ Settings of the Cadoles GitHub organization itself. Checked once per audit run, 
 | Rule | Title | Level | Applies to |
 |---|---|---|---|
 | [ORG-001](organization.md#org-001) | Organization settings are managed as code | MUST | The organization |
-| [ORG-002](organization.md#org-002) | Repositories are created through org-infra only | MUST | The organization |
+| [ORG-002](organization.md#org-002) | Repositories are created or imported through org-infra only | MUST | The organization |
 | [ORG-003](organization.md#org-003) | Two-factor authentication is required | MUST | The organization |
 | [ORG-004](organization.md#org-004) | Access is granted through teams with least privilege | MUST | The organization |
 | [ORG-005](organization.md#org-005) | Only approved GitHub Actions can run | MUST | The organization |
@@ -46,6 +46,7 @@ Repository settings and layout. Settings are applied by org-infra; files are pro
 | [REPO-009](repository.md#repo-009) | Standard housekeeping files | MUST | All repositories |
 | [REPO-010](repository.md#repo-010) | No binary artifacts or generated build output | MUST NOT | All repositories |
 | [REPO-011](repository.md#repo-011) | Archived repositories say so | MUST | All repositories |
+| [REPO-012](repository.md#repo-012) | Imported repositories are marked and onboarded | MUST | All repositories |
 
 ## [Git and commits](git.md)
 
@@ -120,6 +121,7 @@ Vulnerability handling, supply chain and repository security features. Several G
 | [SEC-009](security.md#sec-009) | Workflows are hardened | MUST | All repositories |
 | [SEC-010](security.md#sec-010) | OpenSSF Scorecard | SHOULD | Repositories with visibility: public |
 | [SEC-011](security.md#sec-011) | Releases have provenance and an SBOM | MUST | Repositories with types: service, cli, library; maturity: stable, maintenance |
+| [SEC-012](security.md#sec-012) | History is checked before it is published | MUST | All repositories |
 
 ## [Continuous integration and releases](ci.md)
 

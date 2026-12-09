@@ -31,15 +31,17 @@ rules:
       method: manual
 
   - id: ORG-002
-    title: Repositories are created through org-infra only
+    title: Repositories are created or imported through org-infra only
     level: must
     status: proposed
     applies_to:
       scope: organization
     requirement: |
-      Members cannot create repositories from the GitHub UI. A new
-      repository is a pull request to org-infra declaring its name, type,
-      maturity, owning team and template. org-infra defines the custom
+      Members cannot create repositories from the GitHub UI. A new or
+      imported repository is a pull request to org-infra declaring its
+      name, type, maturity, owning team and either its template or, for a
+      repository imported from another forge, its origin (REPO-012).
+      org-infra defines the custom
       properties of the organization and applies the type and maturity to
       each repository (GEN-005).
     rationale: |

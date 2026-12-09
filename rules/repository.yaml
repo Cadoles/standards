@@ -197,3 +197,37 @@ rules:
       checker: archive-notice
     fix:
       method: ai
+
+  - id: REPO-012
+    title: Imported repositories are marked and onboarded
+    level: must
+    status: proposed
+    requirement: |
+      A repository imported from another forge, mainly the Cadoles Gitea,
+      is created private through org-infra (ORG-002). Its history is
+      checked before the first push (SEC-012), then its branches and tags
+      are pushed. The last imported commit of `main` is tagged
+      `cadoles-import`.
+
+      The imported history is kept as is: commit rules (GIT-003, GIT-004,
+      GIT-006) apply to commits after `cadoles-import` only. A first pull
+      request brings the repository to the standards: README structure,
+      Makefile, shared CI, AGENTS.md, and a manifest with the exceptions
+      it needs. The repository stays private until this pull request is
+      merged.
+
+      What happens to the original repository, its issues and its pull
+      requests is decided per project.
+    rationale: |
+      Most Cadoles projects come from the Gitea forge, with years of
+      history that predates these standards. Rewriting that history to
+      meet commit rules would lose information for no benefit; marking
+      where the standards start keeps both the history and the checks.
+    check:
+      method: automated
+      layers: [audit]
+      checker: import
+      notes: Commit checkers use the `cadoles-import` tag as their lower bound.
+    fix:
+      method: manual
+      hint: Follow docs/migrating.md.

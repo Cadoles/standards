@@ -23,6 +23,7 @@ nav = [
   ] },
   { "Profiles" = "profiles.md" },
   { "Exceptions" = "exceptions.md" },
+  { "Migrating from Gitea" = "migrating.md" },
   { "Governance" = "governance.md" },
   { "Open decisions" = "open-decisions.md" },
 ]

@@ -70,5 +70,6 @@ is never left to a later layer alone.
 
 - [Profiles](profiles.md): repository types, maturity levels and languages.
 - [Exceptions](exceptions.md): how to deviate from a rule.
+- [Migrating from Gitea](migrating.md): how to import an existing project.
 - [Governance](governance.md): how these standards change.
 - [Open decisions](open-decisions.md): what blocks the `draft` rules.

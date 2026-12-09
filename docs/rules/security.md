@@ -17,6 +17,7 @@ Vulnerability handling, supply chain and repository security features. Several G
 | [SEC-009](#sec-009) | Workflows are hardened | MUST | All repositories |
 | [SEC-010](#sec-010) | OpenSSF Scorecard | SHOULD | Repositories with visibility: public |
 | [SEC-011](#sec-011) | Releases have provenance and an SBOM | MUST | Repositories with types: service, cli, library; maturity: stable, maintenance |
+| [SEC-012](#sec-012) | History is checked before it is published | MUST | All repositories |
 
 <a id="sec-001"></a>
 
@@ -266,3 +267,31 @@ images are pushed to `ghcr.io/cadoles/` and pin base images by digest.
 **References.**
 
 - <https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations>
+
+<a id="sec-012"></a>
+
+## SEC-012: History is checked before it is published
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | ai (review) |
+| Fix | ai |
+
+Before a repository becomes public, and before history imported from
+another forge is first pushed to GitHub, the full history is checked
+for secrets ([SEC-006](#sec-006)) and for content that must not be published:
+customer names, personal data, internal hostnames. What is found is
+removed by rewriting the history, after rotating any secret. The
+org-infra pull request that makes the repository public states that
+the check was done.
+
+**Rationale.** Publishing a repository publishes its whole history, not only its
+current files. Code written for customers on a private forge often
+mentions them in commits, paths or comments.
+
+**Check notes.** gitleaks covers secrets; customer names and personal data need judgement.
+
+**How to fix.** Rewrite the history with git filter-repo before the first push.

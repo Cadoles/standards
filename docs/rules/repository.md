@@ -17,6 +17,7 @@ Repository settings and layout. Settings are applied by org-infra; files are pro
 | [REPO-009](#repo-009) | Standard housekeeping files | MUST | All repositories |
 | [REPO-010](#repo-010) | No binary artifacts or generated build output | MUST NOT | All repositories |
 | [REPO-011](#repo-011) | Archived repositories say so | MUST | All repositories |
+| [REPO-012](#repo-012) | Imported repositories are marked and onboarded | MUST | All repositories |
 
 <a id="repo-001"></a>
 
@@ -225,3 +226,40 @@ stating that it is no longer maintained and pointing to a replacement
 if there is one.
 
 **Rationale.** Archived projects stay visible and must not look abandoned by accident.
+
+<a id="repo-012"></a>
+
+## REPO-012: Imported repositories are marked and onboarded
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | automated (org audit), checker `import` |
+| Fix | manual |
+
+A repository imported from another forge, mainly the Cadoles Gitea,
+is created private through org-infra ([ORG-002](organization.md#org-002)). Its history is
+checked before the first push ([SEC-012](security.md#sec-012)), then its branches and tags
+are pushed. The last imported commit of `main` is tagged
+`cadoles-import`.
+
+The imported history is kept as is: commit rules ([GIT-003](git.md#git-003), [GIT-004](git.md#git-004),
+[GIT-006](git.md#git-006)) apply to commits after `cadoles-import` only. A first pull
+request brings the repository to the standards: README structure,
+Makefile, shared CI, AGENTS.md, and a manifest with the exceptions
+it needs. The repository stays private until this pull request is
+merged.
+
+What happens to the original repository, its issues and its pull
+requests is decided per project.
+
+**Rationale.** Most Cadoles projects come from the Gitea forge, with years of
+history that predates these standards. Rewriting that history to
+meet commit rules would lose information for no benefit; marking
+where the standards start keeps both the history and the checks.
+
+**Check notes.** Commit checkers use the `cadoles-import` tag as their lower bound.
+
+**How to fix.** Follow docs/migrating.md.

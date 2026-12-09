@@ -231,3 +231,27 @@ rules:
       method: auto
     references:
       - https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations
+
+  - id: SEC-012
+    title: History is checked before it is published
+    level: must
+    status: proposed
+    requirement: |
+      Before a repository becomes public, and before history imported from
+      another forge is first pushed to GitHub, the full history is checked
+      for secrets (SEC-006) and for content that must not be published:
+      customer names, personal data, internal hostnames. What is found is
+      removed by rewriting the history, after rotating any secret. The
+      org-infra pull request that makes the repository public states that
+      the check was done.
+    rationale: |
+      Publishing a repository publishes its whole history, not only its
+      current files. Code written for customers on a private forge often
+      mentions them in commits, paths or comments.
+    check:
+      method: ai
+      layers: [review]
+      notes: gitleaks covers secrets; customer names and personal data need judgement.
+    fix:
+      method: ai
+      hint: Rewrite the history with git filter-repo before the first push.
