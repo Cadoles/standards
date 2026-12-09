@@ -104,7 +104,7 @@ rules:
   - id: REPO-006
     title: Pull requests are reviewed
     level: must
-    status: proposed
+    status: draft
     applies_to:
       visibility: [public]
       maturity: [stable, maintenance]
@@ -113,6 +113,10 @@ rules:
       than the author, and dismisses approvals when new commits are pushed.
       Projects may require more.
     rationale: A second pair of eyes is the main quality and security control.
+    open_question: |
+      Decision 15 in docs/open-decisions.md: projects with a single
+      maintainer, or that only some developers can review, and who may
+      approve pull requests.
     check:
       method: automated
       layers: [github, audit]

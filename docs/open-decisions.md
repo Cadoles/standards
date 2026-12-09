@@ -60,6 +60,44 @@ To decide:
 3. Are merge commits allowed for long-lived branches only, through a scoped
    exception (GEN-004)?
 
+### Decision 15: reviews in projects with a single maintainer (REPO-006)
+
+REPO-006 requires one approval from someone other than the author. Some
+projects are the work of a single person, and on others no other developer
+has the skills to review. The author cannot approve their own pull request
+on GitHub, so these projects are blocked, and forcing an approval leads to
+approvals given without reading.
+
+Proposal discussed:
+
+- **Who approves**: only the maintainers listed in `CODEOWNERS` approve
+  pull requests (ruleset option "Require review from Code Owners"). This
+  revises Decision 5, where any developer may approve any pull request.
+- **Single maintainer**: the maintainer merges their own pull requests
+  without approval, through a ruleset bypass limited to pull requests
+  (`bypass_mode: pull_request`). Other developers still need their
+  approval, and GitHub records every bypass.
+- **Two rulesets on `main`**: a bypass skips every rule of a ruleset, so
+  REPO-005 is split into an integrity ruleset (status checks, signatures,
+  linear history, no force push or deletion; bypassed by the org-infra App
+  only) and a review ruleset (pull request, code owner approval; bypassed
+  by a single maintainer).
+- **Maintainers in org-infra**: org-infra declares the maintainers of each
+  repository and writes `CODEOWNERS` (REPO-008, ORG-002), so the ruleset
+  and the file never disagree.
+- **Bypass actor**: the REST API accepts a user as bypass actor; if that
+  does not work, the maintainer gets the `maintain` role on the repository
+  and that role is in the bypass list.
+
+To decide:
+
+1. Is it acceptable that a single maintainer validates their own work?
+2. If so, which ruleset implements it: the bypass above, or no required
+   approval at all, which lets any developer merge?
+
+No GitHub plan lets an author approve their own pull request, and every
+mechanism above works on the Free plan for public repositories.
+
 ## Taken
 
 | Date | Decision |

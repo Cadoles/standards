@@ -132,7 +132,7 @@ repositories only, hence the visibility restriction.
 | Property | Value |
 |---|---|
 | Level | **MUST** |
-| Status | proposed |
+| Status | draft |
 | Applies to | Repositories with maturity: stable, maintenance; visibility: public |
 | Checked by | automated (GitHub settings, org audit), checker `ruleset-main` |
 | Fix | auto |
@@ -142,6 +142,10 @@ than the author, and dismisses approvals when new commits are pushed.
 Projects may require more.
 
 **Rationale.** A second pair of eyes is the main quality and security control.
+
+**Open question.** Decision 15 in docs/open-decisions.md: projects with a single
+maintainer, or that only some developers can review, and who may
+approve pull requests. See [open decisions](../open-decisions.md).
 
 <a id="repo-007"></a>
 
