@@ -2,7 +2,7 @@
 
 # Rules
 
-79 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+80 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -74,6 +74,7 @@ README, documentation site and changelog.
 | [DOC-007](documentation.md#doc-007) | Documentation uses portable Markdown | MUST | All repositories |
 | [DOC-008](documentation.md#doc-008) | Changes are documented per release | MUST | Repositories with maturity: stable, maintenance |
 | [DOC-009](documentation.md#doc-009) | Documentation sites use the Cadoles theme by default | MAY | Repositories with types: library, service, cli, docs, tooling |
+| [DOC-010](documentation.md#doc-010) | README shows the Cadoles standards badge | SHOULD | Repositories with visibility: public |
 
 ## [Licensing](license.md)
 
