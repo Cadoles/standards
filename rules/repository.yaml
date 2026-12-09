@@ -28,7 +28,7 @@ rules:
     status: proposed
     requirement: |
       The repository has a one-sentence description and topics including
-      its type and its languages.
+      its languages and, when the manifest declares one, its type.
     rationale: They are what people see first in the organization listing and in search.
     check:
       method: automated
@@ -36,7 +36,7 @@ rules:
       checker: repo-metadata
     fix:
       method: auto
-      hint: org-infra sets topics from the manifest.
+      hint: org-infra sets topics from the manifest and the detected languages.
 
   - id: REPO-003
     title: Default branch is main
@@ -189,7 +189,7 @@ rules:
     requirement: |
       Before a repository is archived, its README starts with a notice
       stating that it is no longer maintained and pointing to a replacement
-      if there is one. The manifest is no longer required once archived.
+      if there is one.
     rationale: Archived projects stay visible and must not look abandoned by accident.
     check:
       method: automated

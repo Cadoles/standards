@@ -26,8 +26,8 @@ Cadoles publishes free software under strong copyleft licenses. These rules cove
 | Fix | auto |
 
 The repository root contains `LICENSE` with the full, unmodified text
-of the project license, detected by GitHub as the license declared in
-the manifest.
+of the project license, detected by GitHub as a license allowed by
+[LIC-002](#lic-002). When the manifest declares `license`, both match.
 
 **Rationale.** Without a license file, code is not free software: nobody may legally
 use, modify or redistribute it.

@@ -5,6 +5,7 @@ Checks schemas, id uniqueness, id prefixes, references to other rules and
 to language profiles. Exits non-zero on any error.
 """
 
+import datetime
 import json
 import re
 import sys
@@ -15,11 +16,22 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parent.parent
 RULE_REF = re.compile(r"\b([A-Z]{2,5}-[0-9]{3})\b")
+MAX_DEFERRAL_DAYS = 366
+
+
+class Loader(yaml.SafeLoader):
+    """Keeps dates as strings, as YAML 1.2 and the JSON Schemas expect."""
+
+
+Loader.yaml_implicit_resolvers = {
+    key: [(tag, regexp) for tag, regexp in resolvers if tag != "tag:yaml.org,2002:timestamp"]
+    for key, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()
+}
 
 
 def load_yaml(path: Path):
     with path.open(encoding="utf-8") as f:
-        return yaml.safe_load(f)
+        return yaml.load(f, Loader=Loader)
 
 
 def validator(name: str) -> Draft202012Validator:
@@ -33,6 +45,32 @@ def schema_errors(v: Draft202012Validator, data, label: str) -> list[str]:
         f"{label}: {'/'.join(map(str, e.absolute_path)) or '<root>'}: {e.message}"
         for e in sorted(v.iter_errors(data), key=lambda e: list(e.absolute_path))
     ]
+
+
+def check_date(value: str, label: str) -> list[str]:
+    days = (datetime.date.fromisoformat(str(value)) - datetime.date.today()).days
+    if days < 0:
+        return [f"{label}: {value} is past"]
+    if days > MAX_DEFERRAL_DAYS:
+        return [f"{label}: {value} is more than 12 months away"]
+    return []
+
+
+def check_manifest(v: Draft202012Validator, manifest: dict, rules: dict, languages: set) -> list[str]:
+    label = ".github/cadoles.yml"
+    errors = schema_errors(v, manifest, label)
+    if errors:
+        return errors
+    for lang in manifest.get("languages", []):
+        if lang not in languages:
+            errors.append(f"{label}: unknown language {lang}")
+    if "experimental_until" in manifest:
+        errors += check_date(manifest["experimental_until"], f"{label}: experimental_until")
+    for exc in manifest.get("exceptions", []):
+        if exc["rule"] not in rules:
+            errors.append(f"{label}: exception for unknown rule {exc['rule']}")
+        errors += check_date(exc["expires"], f"{label}: exception {exc['rule']} expires")
+    return errors
 
 
 def main() -> int:
@@ -77,14 +115,8 @@ def main() -> int:
             errors.append(f"{label}: reference to unknown rule {ref}")
 
     manifest_path = ROOT / ".github" / "cadoles.yml"
-    manifest = load_yaml(manifest_path)
-    errors += schema_errors(manifest_v, manifest, ".github/cadoles.yml")
-    for lang in manifest.get("languages", []):
-        if lang not in languages:
-            errors.append(f".github/cadoles.yml: unknown language {lang}")
-    for exc in manifest.get("exceptions", []):
-        if exc["rule"] not in rules:
-            errors.append(f".github/cadoles.yml: exception for unknown rule {exc['rule']}")
+    if manifest_path.exists():
+        errors += check_manifest(manifest_v, load_yaml(manifest_path) or {}, rules, languages)
 
     for e in errors:
         print(f"error: {e}", file=sys.stderr)

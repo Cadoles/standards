@@ -12,7 +12,7 @@ Rules that apply to every repository and every contribution.
 |---|---|---|---|
 | [GEN-001](general.md#gen-001) | English is the working language | MUST | All repositories |
 | [GEN-002](general.md#gen-002) | Documentation translations are optional and secondary | MAY | All repositories |
-| [GEN-003](general.md#gen-003) | Repository manifest is present and valid | MUST | All repositories |
+| [GEN-003](general.md#gen-003) | Repository manifest is valid when present | MUST | All repositories |
 | [GEN-004](general.md#gen-004) | Exceptions are explicit, justified and time-boxed | MUST | All repositories |
 
 ## [Organization](organization.md)

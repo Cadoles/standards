@@ -1,5 +1,6 @@
-# Repository profiles. A repository picks one type, one maturity and its
-# languages in .github/cadoles.yml; rules use them in applies_to.
+# Values rules use in applies_to. Visibility comes from GitHub and languages
+# are detected; type and maturity are declared in the optional manifest
+# .github/cadoles.yml. Undeclared, every type matches and maturity is stable.
 
 types:
   library:
@@ -21,10 +22,12 @@ maturity:
   experimental:
     description: >
       Exploration or prototype. No stability promise, no release required.
-      Only rules without a maturity restriction apply.
+      Only rules without a maturity restriction apply. Declared with an
+      experimental_until date at most 12 months away (GEN-003).
   stable:
     description: >
-      Released and supported. The full rule set applies.
+      Released and supported. The full rule set applies. The default when
+      no maturity is declared.
   maintenance:
     description: >
       Security and bug fixes only, no new features. Same rules as stable.

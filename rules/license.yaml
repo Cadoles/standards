@@ -12,8 +12,8 @@ rules:
     status: proposed
     requirement: |
       The repository root contains `LICENSE` with the full, unmodified text
-      of the project license, detected by GitHub as the license declared in
-      the manifest.
+      of the project license, detected by GitHub as a license allowed by
+      LIC-002. When the manifest declares `license`, both match.
     rationale: |
       Without a license file, code is not free software: nobody may legally
       use, modify or redistribute it.

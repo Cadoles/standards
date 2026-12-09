@@ -2,27 +2,37 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cadoles.github.io/standards/schemas/manifest.schema.json",
   "title": "Cadoles repository manifest",
-  "description": "Lives at .github/cadoles.yml in every repository. Declares the profile used to select applicable rules, and the approved exceptions.",
+  "description": "Optional file at .github/cadoles.yml. Without it, every rule applies: the repository is treated as stable, every type restriction matches, languages are detected and the license is read from LICENSE. The manifest narrows the applicable rules and records approved exceptions.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["type", "languages", "maturity", "license"],
   "properties": {
     "standards": {
       "type": "string",
       "pattern": "^v[0-9]+$",
-      "description": "Major version of the standards the repository targets. Defaults to the latest."
+      "description": "Major version of the standards the repository targets. Omitted means the latest version."
     },
-    "type": { "enum": ["library", "service", "cli", "docs", "infra", "tooling", "template"] },
+    "type": {
+      "enum": ["library", "service", "cli", "docs", "infra", "tooling", "template"],
+      "description": "Narrows the rules to those for this type. Omitted means every type restriction matches."
+    },
     "languages": {
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-      "description": "Each language must have a profile in profiles.yaml (DEV-001). Empty for repositories without code."
+      "description": "Detected from the repository files when omitted. When declared, the audit compares it with detection. Each language must have a profile in profiles.yaml (DEV-001)."
     },
-    "maturity": { "enum": ["experimental", "stable", "maintenance"] },
+    "maturity": {
+      "enum": ["experimental", "stable", "maintenance"],
+      "description": "Omitted means stable. experimental requires experimental_until."
+    },
+    "experimental_until": {
+      "type": "string",
+      "format": "date",
+      "description": "End of the experimental phase, at most 12 months away. Past this date the repository is treated as stable."
+    },
     "license": {
       "type": "string",
-      "description": "SPDX identifier of the project license. Must match the LICENSE file."
+      "description": "SPDX identifier of the project license. Read from LICENSE when omitted; when declared, must match it."
     },
     "docs": {
       "type": "object",
@@ -42,6 +52,11 @@
       "items": { "$ref": "#/$defs/exception" }
     }
   },
+  "if": {
+    "properties": { "maturity": { "const": "experimental" } },
+    "required": ["maturity"]
+  },
+  "then": { "required": ["experimental_until"] },
   "$defs": {
     "exception": {
       "type": "object",

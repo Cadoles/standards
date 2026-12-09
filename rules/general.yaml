@@ -41,24 +41,37 @@ rules:
       method: manual
 
   - id: GEN-003
-    title: Repository manifest is present and valid
+    title: Repository manifest is valid when present
     level: must
     status: proposed
     requirement: |
-      `.github/cadoles.yml` exists and validates against
-      `schemas/manifest.schema.json`. Its type, languages, maturity and
-      license reflect the repository. Changes to it go through normal
-      pull request review.
+      The manifest `.github/cadoles.yml` is optional. Without it, every
+      rule applies: the repository is treated as stable, every type
+      restriction matches, languages are detected from its files, the
+      license is read from `LICENSE` and the latest version of the
+      standards is used.
+
+      When present, the manifest validates against
+      `schemas/manifest.schema.json` and its values reflect the repository.
+      `type` and `maturity` narrow the applicable rules: like exceptions,
+      changes to them go through normal pull request review.
+      `maturity: experimental` requires an `experimental_until` date at
+      most 12 months away. Past that date, the repository is treated as
+      stable until the manifest is updated.
     rationale: |
-      The manifest selects which rules apply and records approved
-      exceptions. Without it nothing else can be checked.
+      Every rule applies unless a reviewed change says otherwise, so no
+      repository falls out of scope by accident. The experimental phase is
+      time-boxed for the same reason as exceptions: a prototype must not
+      stay exempt forever.
     check:
       method: automated
       layers: [ci, audit]
       checker: manifest
     fix:
       method: ai
-      hint: The cadoles-audit skill infers type and languages and drafts the file.
+      hint: |
+        The cadoles-audit skill drafts the manifest when a repository needs
+        to narrow its scope or declare an exception.
 
   - id: GEN-004
     title: Exceptions are explicit, justified and time-boxed

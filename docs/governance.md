@@ -22,7 +22,9 @@ and kept for history.
 ## Versioning
 
 The standards are released with Semantic Versioning, and repositories
-target a major version in their manifest (`standards: v1`).
+can target a major version in their manifest (`standards: v1`). A
+repository that does not follows the latest version, and moves to the next
+major version as soon as it is released.
 
 | Change | Version bump |
 |---|---|

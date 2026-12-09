@@ -8,7 +8,7 @@ Rules that apply to every repository and every contribution.
 |---|---|---|---|
 | [GEN-001](#gen-001) | English is the working language | MUST | All repositories |
 | [GEN-002](#gen-002) | Documentation translations are optional and secondary | MAY | All repositories |
-| [GEN-003](#gen-003) | Repository manifest is present and valid | MUST | All repositories |
+| [GEN-003](#gen-003) | Repository manifest is valid when present | MUST | All repositories |
 | [GEN-004](#gen-004) | Exceptions are explicit, justified and time-boxed | MUST | All repositories |
 
 <a id="gen-001"></a>
@@ -54,7 +54,7 @@ without fragmenting the source of truth.
 
 <a id="gen-003"></a>
 
-## GEN-003: Repository manifest is present and valid
+## GEN-003: Repository manifest is valid when present
 
 | Property | Value |
 |---|---|
@@ -64,15 +64,27 @@ without fragmenting the source of truth.
 | Checked by | automated (pull request CI, org audit), checker `manifest` |
 | Fix | ai |
 
-`.github/cadoles.yml` exists and validates against
-`schemas/manifest.schema.json`. Its type, languages, maturity and
-license reflect the repository. Changes to it go through normal
-pull request review.
+The manifest `.github/cadoles.yml` is optional. Without it, every
+rule applies: the repository is treated as stable, every type
+restriction matches, languages are detected from its files, the
+license is read from `LICENSE` and the latest version of the
+standards is used.
 
-**Rationale.** The manifest selects which rules apply and records approved
-exceptions. Without it nothing else can be checked.
+When present, the manifest validates against
+`schemas/manifest.schema.json` and its values reflect the repository.
+`type` and `maturity` narrow the applicable rules: like exceptions,
+changes to them go through normal pull request review.
+`maturity: experimental` requires an `experimental_until` date at
+most 12 months away. Past that date, the repository is treated as
+stable until the manifest is updated.
 
-**How to fix.** The cadoles-audit skill infers type and languages and drafts the file.
+**Rationale.** Every rule applies unless a reviewed change says otherwise, so no
+repository falls out of scope by accident. The experimental phase is
+time-boxed for the same reason as exceptions: a prototype must not
+stay exempt forever.
+
+**How to fix.** The cadoles-audit skill drafts the manifest when a repository needs
+to narrow its scope or declare an exception.
 
 <a id="gen-004"></a>
 

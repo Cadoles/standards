@@ -49,11 +49,11 @@ Organization repositories `.github` and `cadoles.github.io` are exempt.
 | Fix | auto |
 
 The repository has a one-sentence description and topics including
-its type and its languages.
+its languages and, when the manifest declares one, its type.
 
 **Rationale.** They are what people see first in the organization listing and in search.
 
-**How to fix.** org-infra sets topics from the manifest.
+**How to fix.** org-infra sets topics from the manifest and the detected languages.
 
 <a id="repo-003"></a>
 
@@ -222,6 +222,6 @@ vector. Releases carry built artifacts instead.
 
 Before a repository is archived, its README starts with a notice
 stating that it is no longer maintained and pointing to a replacement
-if there is one. The manifest is no longer required once archived.
+if there is one.
 
 **Rationale.** Archived projects stay visible and must not look abandoned by accident.

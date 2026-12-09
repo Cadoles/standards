@@ -1,7 +1,12 @@
 # yaml-language-server: $schema=../schemas/manifest.schema.json
 standards: v0
 type: tooling
-languages: []
 maturity: experimental
-license: GPL-3.0-or-later
-exceptions: []
+experimental_until: 2027-06-30
+exceptions:
+  - rule: DEV-001
+    scope: scripts/
+    reason: >
+      The validation and documentation scripts are written in Python, which
+      has no language profile yet. The Go conformance tool replaces them.
+    expires: 2027-06-30

@@ -1,19 +1,35 @@
 # Profiles
 
-Every repository declares its profile in `.github/cadoles.yml`
-(see [the manifest schema](https://github.com/Cadoles/standards/blob/main/schemas/manifest.schema.json)). Rules use the
-profile in their `applies_to` field to decide whether they apply.
+Rules use a repository profile in their `applies_to` field to decide
+whether they apply. The profile has four parts:
+
+| Part | Source | When not declared |
+|---|---|---|
+| Type | `type` in the manifest | Every type restriction matches. |
+| Maturity | `maturity` in the manifest | `stable` |
+| Visibility | GitHub | Always known. |
+| Languages | Detected from the files (`go.mod`, ...) | Detection is used. |
+
+## Manifest
+
+The manifest `.github/cadoles.yml` is optional (GEN-003). Without it,
+every rule applies. A repository adds one only to narrow the rules that
+apply, to pin a version of the standards, to configure its documentation or
+to declare [exceptions](exceptions.md). Like exceptions, a change to `type`
+or `maturity` goes through the normal review of the pull request.
 
 ```yaml
 # yaml-language-server: $schema=https://cadoles.github.io/standards/schemas/manifest.schema.json
+standards: v1
 type: service
-languages: [go]
-maturity: stable
-license: AGPL-3.0-or-later
+maturity: experimental
+experimental_until: 2027-06-30
 docs:
   translations: [fr]
-exceptions: []
 ```
+
+See [the manifest schema](https://github.com/Cadoles/standards/blob/main/schemas/manifest.schema.json)
+for every field.
 
 The values are defined in [`profiles.yaml`](https://github.com/Cadoles/standards/blob/main/profiles.yaml).
 
@@ -34,8 +50,12 @@ The values are defined in [`profiles.yaml`](https://github.com/Cadoles/standards
 | Maturity | Meaning |
 |---|---|
 | `experimental` | Prototype, no stability promise. Rules restricted to other maturities do not apply. |
-| `stable` | Released and supported. Every applicable rule applies. |
+| `stable` | Released and supported. Every applicable rule applies. The default. |
 | `maintenance` | Security and bug fixes only. Same rules as `stable`, and the README says so. |
+
+The experimental phase is time-boxed: `experimental_until` is at most 12
+months away, and past that date the repository is treated as `stable`.
+Extending it is a new pull request, reviewed like an exception renewal.
 
 Archived repositories are outside the scope of conformance, except
 [REPO-011](rules/repository.md#repo-011).

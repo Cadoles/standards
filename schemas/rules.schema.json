@@ -100,7 +100,7 @@
     "applies_to": {
       "type": "object",
       "additionalProperties": false,
-      "description": "Omitted keys mean every value. The rule applies when all listed keys match the repository manifest.",
+      "description": "Omitted keys mean every value. The rule applies when all listed keys match the repository. A type the manifest does not declare matches every type; an undeclared maturity is stable.",
       "properties": {
         "scope": {
           "enum": ["repository", "organization"],
