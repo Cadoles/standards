@@ -106,19 +106,24 @@ rules:
       method: manual
 
   - id: ORG-005
-    title: Only approved GitHub Actions can run
+    title: Third-party actions are pinned and inventoried
     level: must
     status: proposed
     applies_to:
       scope: organization
     requirement: |
-      The organization Actions policy allows actions created by GitHub,
-      actions in the `Cadoles` organization, and an explicit allowlist of
-      third-party actions maintained in org-infra. The policy requires
-      third-party actions to be pinned to a full commit SHA.
+      The organization Actions policy allows all actions and requires
+      third-party actions to be pinned to a full commit SHA. An action
+      known to be compromised is blocked in the policy, through org-infra,
+      until it is fixed. The audit lists the third-party actions used
+      across the organization and the repositories using each of them.
     rationale: |
       Every third-party action runs with access to the repository and its
-      tokens. The allowlist is the audited supply chain of the CI.
+      tokens. Pinning to a commit SHA, enforced by GitHub, protects against
+      a hijacked tag, the most common attack. Review and workflow checks
+      (SEC-009) cover the choice of a new action, without a central
+      allowlist to maintain, and the inventory shows which repositories
+      are affected when an action is compromised.
     check:
       method: automated
       layers: [github, audit]

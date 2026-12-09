@@ -26,7 +26,7 @@ Settings of the Cadoles GitHub organization itself. Checked once per audit run, 
 | [ORG-002](organization.md#org-002) | Repositories are created or imported through org-infra only | MUST | The organization |
 | [ORG-003](organization.md#org-003) | Secure two-factor authentication is required | MUST | The organization |
 | [ORG-004](organization.md#org-004) | Access is granted through teams with least privilege | MUST | The organization |
-| [ORG-005](organization.md#org-005) | Only approved GitHub Actions can run | MUST | The organization |
+| [ORG-005](organization.md#org-005) | Third-party actions are pinned and inventoried | MUST | The organization |
 | [ORG-006](organization.md#org-006) | Automation uses GitHub Apps, not personal tokens | MUST | The organization |
 
 ## [Repository](repository.md)

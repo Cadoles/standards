@@ -10,7 +10,7 @@ Settings of the Cadoles GitHub organization itself. Checked once per audit run, 
 | [ORG-002](#org-002) | Repositories are created or imported through org-infra only | MUST | The organization |
 | [ORG-003](#org-003) | Secure two-factor authentication is required | MUST | The organization |
 | [ORG-004](#org-004) | Access is granted through teams with least privilege | MUST | The organization |
-| [ORG-005](#org-005) | Only approved GitHub Actions can run | MUST | The organization |
+| [ORG-005](#org-005) | Third-party actions are pinned and inventoried | MUST | The organization |
 | [ORG-006](#org-006) | Automation uses GitHub Apps, not personal tokens | MUST | The organization |
 
 <a id="org-001"></a>
@@ -111,7 +111,7 @@ org-infra.
 
 <a id="org-005"></a>
 
-## ORG-005: Only approved GitHub Actions can run
+## ORG-005: Third-party actions are pinned and inventoried
 
 | Property | Value |
 |---|---|
@@ -121,13 +121,18 @@ org-infra.
 | Checked by | automated (GitHub settings, org audit), checker `org-actions-policy` |
 | Fix | manual |
 
-The organization Actions policy allows actions created by GitHub,
-actions in the `Cadoles` organization, and an explicit allowlist of
-third-party actions maintained in org-infra. The policy requires
-third-party actions to be pinned to a full commit SHA.
+The organization Actions policy allows all actions and requires
+third-party actions to be pinned to a full commit SHA. An action
+known to be compromised is blocked in the policy, through org-infra,
+until it is fixed. The audit lists the third-party actions used
+across the organization and the repositories using each of them.
 
 **Rationale.** Every third-party action runs with access to the repository and its
-tokens. The allowlist is the audited supply chain of the CI.
+tokens. Pinning to a commit SHA, enforced by GitHub, protects against
+a hijacked tag, the most common attack. Review and workflow checks
+([SEC-009](security.md#sec-009)) cover the choice of a new action, without a central
+allowlist to maintain, and the inventory shows which repositories
+are affected when an action is compromised.
 
 <a id="org-006"></a>
 
