@@ -55,19 +55,27 @@ rules:
       method: manual
 
   - id: ORG-003
-    title: Two-factor authentication is required
+    title: Secure two-factor authentication is required
     level: must
     status: proposed
     applies_to:
       scope: organization
     requirement: |
       The organization requires two-factor authentication for all members
-      and outside collaborators.
-    rationale: Account takeover is the cheapest way into the code base.
+      and outside collaborators, and allows only secure methods: passkeys,
+      security keys, authenticator apps and GitHub Mobile. SMS is not
+      allowed.
+    rationale: |
+      Account takeover is the cheapest way into the code base. SMS codes
+      can be intercepted or redirected through SIM swapping.
     check:
       method: automated
       layers: [github, audit]
       checker: org-settings
+      notes: |
+        The REST API exposes the two-factor requirement only. The
+        secure-methods setting is checked by hand in the organization
+        settings.
     fix:
       method: manual
 

@@ -8,7 +8,7 @@ Settings of the Cadoles GitHub organization itself. Checked once per audit run, 
 |---|---|---|---|
 | [ORG-001](#org-001) | Organization settings are managed as code | MUST | The organization |
 | [ORG-002](#org-002) | Repositories are created or imported through org-infra only | MUST | The organization |
-| [ORG-003](#org-003) | Two-factor authentication is required | MUST | The organization |
+| [ORG-003](#org-003) | Secure two-factor authentication is required | MUST | The organization |
 | [ORG-004](#org-004) | Access is granted through teams with least privilege | MUST | The organization |
 | [ORG-005](#org-005) | Only approved GitHub Actions can run | MUST | The organization |
 | [ORG-006](#org-006) | Automation uses GitHub Apps, not personal tokens | MUST | The organization |
@@ -62,7 +62,7 @@ and files, instead of being fixed afterwards.
 
 <a id="org-003"></a>
 
-## ORG-003: Two-factor authentication is required
+## ORG-003: Secure two-factor authentication is required
 
 | Property | Value |
 |---|---|
@@ -73,9 +73,16 @@ and files, instead of being fixed afterwards.
 | Fix | manual |
 
 The organization requires two-factor authentication for all members
-and outside collaborators.
+and outside collaborators, and allows only secure methods: passkeys,
+security keys, authenticator apps and GitHub Mobile. SMS is not
+allowed.
 
-**Rationale.** Account takeover is the cheapest way into the code base.
+**Rationale.** Account takeover is the cheapest way into the code base. SMS codes
+can be intercepted or redirected through SIM swapping.
+
+**Check notes.** The REST API exposes the two-factor requirement only. The
+secure-methods setting is checked by hand in the organization
+settings.
 
 <a id="org-004"></a>
 
