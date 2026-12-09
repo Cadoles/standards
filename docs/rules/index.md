@@ -2,7 +2,7 @@
 
 # Rules
 
-84 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+86 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -47,6 +47,7 @@ Repository settings and layout. Settings are applied by org-infra; files are pro
 | [REPO-010](repository.md#repo-010) | No binary artifacts or generated build output | MUST NOT | All repositories |
 | [REPO-011](repository.md#repo-011) | Archived repositories say so | MUST | All repositories |
 | [REPO-012](repository.md#repo-012) | Imported repositories are marked and onboarded | MUST | All repositories |
+| [REPO-013](repository.md#repo-013) | Work is tracked in GitHub issues | MUST | All repositories |
 
 ## [Git and commits](git.md)
 
@@ -60,6 +61,7 @@ Commit format, identity, signatures and branches.
 | [GIT-004](git.md#git-004) | Commit authors map to GitHub accounts | MUST | All repositories |
 | [GIT-005](git.md#git-005) | Branch naming | SHOULD | All repositories |
 | [GIT-006](git.md#git-006) | Contribution sign-off | MUST | All repositories |
+| [GIT-007](git.md#git-007) | Pull requests reference their issues and dependencies | SHOULD | All repositories |
 
 ## [Documentation](documentation.md)
 

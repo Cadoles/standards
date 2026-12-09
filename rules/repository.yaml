@@ -238,3 +238,27 @@ rules:
     fix:
       method: manual
       hint: Follow docs/migrating.md.
+
+  - id: REPO-013
+    title: Work is tracked in GitHub issues
+    level: must
+    status: proposed
+    requirement: |
+      Issues are enabled, and GitHub issues are the only tracker of the
+      project: no external ticketing tool, such as Redmine, Gitea or Jira,
+      tracks its work. Issues, pull requests and commits do not reference
+      tickets of an external tool. History imported from another forge is
+      exempt (REPO-012).
+    rationale: |
+      Contributors see the whole state of the project in one place, and
+      links to tools they cannot open are dead ends that may also expose
+      internal or customer information.
+    check:
+      method: automated
+      layers: [github, audit]
+      checker: repo-settings
+      notes: |
+        The setting is checked automatically; references to external
+        trackers are checked in review.
+    fix:
+      method: auto

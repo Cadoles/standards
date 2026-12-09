@@ -18,6 +18,7 @@ Repository settings and layout. Settings are applied by org-infra; files are pro
 | [REPO-010](#repo-010) | No binary artifacts or generated build output | MUST NOT | All repositories |
 | [REPO-011](#repo-011) | Archived repositories say so | MUST | All repositories |
 | [REPO-012](#repo-012) | Imported repositories are marked and onboarded | MUST | All repositories |
+| [REPO-013](#repo-013) | Work is tracked in GitHub issues | MUST | All repositories |
 
 <a id="repo-001"></a>
 
@@ -270,3 +271,28 @@ where the standards start keeps both the history and the checks.
 **Check notes.** Commit checkers use the `cadoles-import` tag as their lower bound.
 
 **How to fix.** Follow docs/migrating.md.
+
+<a id="repo-013"></a>
+
+## REPO-013: Work is tracked in GitHub issues
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | automated (GitHub settings, org audit), checker `repo-settings` |
+| Fix | auto |
+
+Issues are enabled, and GitHub issues are the only tracker of the
+project: no external ticketing tool, such as Redmine, Gitea or Jira,
+tracks its work. Issues, pull requests and commits do not reference
+tickets of an external tool. History imported from another forge is
+exempt ([REPO-012](#repo-012)).
+
+**Rationale.** Contributors see the whole state of the project in one place, and
+links to tools they cannot open are dead ends that may also expose
+internal or customer information.
+
+**Check notes.** The setting is checked automatically; references to external
+trackers are checked in review.

@@ -123,3 +123,29 @@ rules:
       method: manual
     references:
       - https://developercertificate.org/
+
+  - id: GIT-007
+    title: Pull requests reference their issues and dependencies
+    level: should
+    status: proposed
+    requirement: |
+      A pull request that resolves an issue names it in its description with
+      a closing keyword (`Closes #12`, `Fixes #12`). A pull request is not
+      required to have an issue. A pull request that needs another one
+      merged first says so with `Depends on #34` and stays a draft until
+      that one is merged; a stacked pull request targets the branch of the
+      pull request it depends on. References point to GitHub issues and
+      pull requests only (REPO-013).
+    rationale: |
+      GitHub links and closes the issue on merge, and with squash merge
+      (REPO-004) the description becomes the commit body, so the reference
+      stays in the history of `main`. Declared dependencies keep pull
+      requests from being merged in the wrong order.
+    check:
+      method: manual
+      layers: [review]
+      notes: The pull request template (COMM-004) has fields for both.
+    fix:
+      method: manual
+    references:
+      - https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue

@@ -90,7 +90,9 @@ commit to explicit response timelines.
 Repositories use the organization issue forms (bug report, feature
 request) and pull request template. Blank issues are disabled, and
 the issue chooser links to the private vulnerability reporting form.
-Repositories may add issue forms, not remove the shared ones.
+Repositories may add issue forms, not remove the shared ones. The
+pull request template has fields for the issues it closes and the
+pull requests it depends on ([GIT-007](git.md#git-007)).
 
 **Rationale.** Structured reports save triage time, and security reports are
 steered away from public issues.

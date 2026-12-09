@@ -12,6 +12,7 @@ Commit format, identity, signatures and branches.
 | [GIT-004](#git-004) | Commit authors map to GitHub accounts | MUST | All repositories |
 | [GIT-005](#git-005) | Branch naming | SHOULD | All repositories |
 | [GIT-006](#git-006) | Contribution sign-off | MUST | All repositories |
+| [GIT-007](#git-007) | Pull requests reference their issues and dependencies | SHOULD | All repositories |
 
 <a id="git-001"></a>
 
@@ -150,3 +151,34 @@ the project license, which protects the copyleft licensing.
 **References.**
 
 - <https://developercertificate.org/>
+
+<a id="git-007"></a>
+
+## GIT-007: Pull requests reference their issues and dependencies
+
+| Property | Value |
+|---|---|
+| Level | **SHOULD** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | manual (review) |
+| Fix | manual |
+
+A pull request that resolves an issue names it in its description with
+a closing keyword (`Closes #12`, `Fixes #12`). A pull request is not
+required to have an issue. A pull request that needs another one
+merged first says so with `Depends on #34` and stays a draft until
+that one is merged; a stacked pull request targets the branch of the
+pull request it depends on. References point to GitHub issues and
+pull requests only ([REPO-013](repository.md#repo-013)).
+
+**Rationale.** GitHub links and closes the issue on merge, and with squash merge
+([REPO-004](repository.md#repo-004)) the description becomes the commit body, so the reference
+stays in the history of `main`. Declared dependencies keep pull
+requests from being merged in the wrong order.
+
+**Check notes.** The pull request template (COMM-004) has fields for both.
+
+**References.**
+
+- <https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue>
