@@ -231,7 +231,7 @@ The badge is never edited or hosted by the repository itself.
 **Rationale.** A badge computed from the audit tells readers, at a glance and
 truthfully, how far a project follows the Cadoles standards, and makes
 the effort of conformant projects visible. A hand-written badge would
-drift from the manifest and prove nothing.
+drift from the actual state and prove nothing.
 
 **Open question.** Decision 9 in docs/open-decisions.md: badge design, conformance
 threshold and hosting. Depends on the organization audit. See [open decisions](../open-decisions.md).

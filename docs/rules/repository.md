@@ -49,11 +49,11 @@ Organization repositories `.github` and `cadoles.github.io` are exempt.
 | Fix | auto |
 
 The repository has a one-sentence description and topics including
-its languages and, when the manifest declares one, its type.
+its languages and, when declared, its type.
 
 **Rationale.** They are what people see first in the organization listing and in search.
 
-**How to fix.** org-infra sets topics from the manifest and the detected languages.
+**How to fix.** org-infra sets topics from the profile and the detected languages.
 
 <a id="repo-003"></a>
 

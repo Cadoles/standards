@@ -28,7 +28,7 @@ rules:
     status: proposed
     requirement: |
       The repository has a one-sentence description and topics including
-      its languages and, when the manifest declares one, its type.
+      its languages and, when declared, its type.
     rationale: They are what people see first in the organization listing and in search.
     check:
       method: automated
@@ -36,7 +36,7 @@ rules:
       checker: repo-metadata
     fix:
       method: auto
-      hint: org-infra sets topics from the manifest and the detected languages.
+      hint: org-infra sets topics from the profile and the detected languages.
 
   - id: REPO-003
     title: Default branch is main

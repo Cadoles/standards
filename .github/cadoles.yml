@@ -1,8 +1,5 @@
 # yaml-language-server: $schema=../schemas/manifest.schema.json
 standards: v0
-type: tooling
-maturity: experimental
-experimental_until: 2027-06-30
 exceptions:
   - rule: DEV-001
     scope: scripts/

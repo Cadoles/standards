@@ -10,6 +10,7 @@ Rules that apply to every repository and every contribution.
 | [GEN-002](#gen-002) | Documentation translations are optional and secondary | MAY | All repositories |
 | [GEN-003](#gen-003) | Repository manifest is valid when present | MUST | All repositories |
 | [GEN-004](#gen-004) | Exceptions are explicit, justified and kept current | MUST | All repositories |
+| [GEN-005](#gen-005) | Repository profile is declared in org-infra | MUST | All repositories |
 
 <a id="gen-001"></a>
 
@@ -64,24 +65,20 @@ without fragmenting the source of truth.
 | Checked by | automated (pull request CI, org audit), checker `manifest` |
 | Fix | ai |
 
-The manifest `.github/cadoles.yml` is optional. Without it, every
-rule applies: the repository is treated as stable, every type
-restriction matches, languages are detected from its files, the
-license is read from `LICENSE` and the latest version of the
+The manifest `.github/cadoles.yml` is optional. It holds what
+changes with the code: exceptions ([GEN-004](#gen-004)), documentation options,
+the targeted version of the standards and, when detection is wrong,
+the languages. Without it, languages are detected from the files,
+the license is read from `LICENSE` and the latest version of the
 standards is used.
 
 When present, the manifest validates against
-`schemas/manifest.schema.json` and its values reflect the repository.
-`type` and `maturity` narrow the applicable rules: like exceptions,
-changes to them go through normal pull request review.
-`maturity: experimental` requires an `experimental_until` date at
-most 12 months away. Past that date, the repository is treated as
-stable until the manifest is updated.
+`schemas/manifest.schema.json` and its values reflect the
+repository. The type and maturity of the repository are not in the
+manifest ([GEN-005](#gen-005)).
 
-**Rationale.** Every rule applies unless a reviewed change says otherwise, so no
-repository falls out of scope by accident. The experimental phase is
-time-boxed for the same reason as exceptions: a prototype must not
-stay exempt forever.
+**Rationale.** An exception or an option changes in the same pull request as the
+code it concerns, and is reviewed by the maintainers of the project.
 
 **How to fix.** The cadoles-audit skill drafts the manifest when a repository needs
 to narrow its scope or declare an exception.
@@ -120,3 +117,39 @@ temporary and need a date that forces them to be reconsidered;
 others last as long as their cause, such as a dependency, and
 renewing them every year would only copy the same reason. Detecting
 unused exceptions keeps both kinds current.
+
+<a id="gen-005"></a>
+
+## GEN-005: Repository profile is declared in org-infra
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | automated (org audit), checker `profile` |
+| Fix | manual |
+
+The type and maturity of a repository are declared in org-infra and
+applied as the repository custom properties `cadoles-type`,
+`cadoles-maturity` and, for experimental repositories,
+`cadoles-experimental-until`. Changing them is a pull request to
+org-infra.
+
+A repository without a type matches every type restriction, and one
+without a maturity is treated as stable. `experimental` requires a
+`cadoles-experimental-until` date at most 12 months away. Past that
+date, the repository is treated as stable until org-infra is updated.
+
+**Rationale.** Type and maturity are commitments of the organization: they are set
+when the repository is created ([ORG-002](organization.md#org-002)) and drive GitHub settings
+such as rulesets and topics. Declared once in org-infra, they are
+visible and filterable across the organization, and every workflow
+reads them from its own repository without extra permissions. Every
+rule applies unless a reviewed change says otherwise, and the
+experimental phase is time-boxed so that a prototype does not stay
+exempt forever.
+
+**Check notes.** The audit reports missing profiles and past experimental dates.
+
+**How to fix.** A pull request to org-infra.

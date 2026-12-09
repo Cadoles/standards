@@ -4,8 +4,8 @@ Some projects cannot meet every rule, for good reasons. Exceptions make
 those deviations explicit, reviewed and current (GEN-004).
 
 Exceptions are for deviations. A rule that does not concern a repository
-at all is excluded by its `type` or `maturity` in the
-[manifest](profiles.md#manifest), not by an exception.
+at all is excluded by its [type or maturity](profiles.md#type-and-maturity),
+declared in org-infra, not by an exception.
 
 ## Declaring an exception
 

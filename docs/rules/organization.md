@@ -50,9 +50,11 @@ visible.
 
 Members cannot create repositories from the GitHub UI. A new
 repository is a pull request to org-infra declaring its name, type,
-owning team and template.
+maturity, owning team and template. org-infra defines the custom
+properties of the organization and applies the type and maturity to
+each repository ([GEN-005](general.md#gen-005)).
 
-**Rationale.** Every repository starts with the right settings, rulesets, manifest
+**Rationale.** Every repository starts with the right settings, rulesets, profile
 and files, instead of being fixed afterwards.
 
 <a id="org-003"></a>

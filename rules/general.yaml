@@ -45,24 +45,20 @@ rules:
     level: must
     status: proposed
     requirement: |
-      The manifest `.github/cadoles.yml` is optional. Without it, every
-      rule applies: the repository is treated as stable, every type
-      restriction matches, languages are detected from its files, the
-      license is read from `LICENSE` and the latest version of the
+      The manifest `.github/cadoles.yml` is optional. It holds what
+      changes with the code: exceptions (GEN-004), documentation options,
+      the targeted version of the standards and, when detection is wrong,
+      the languages. Without it, languages are detected from the files,
+      the license is read from `LICENSE` and the latest version of the
       standards is used.
 
       When present, the manifest validates against
-      `schemas/manifest.schema.json` and its values reflect the repository.
-      `type` and `maturity` narrow the applicable rules: like exceptions,
-      changes to them go through normal pull request review.
-      `maturity: experimental` requires an `experimental_until` date at
-      most 12 months away. Past that date, the repository is treated as
-      stable until the manifest is updated.
+      `schemas/manifest.schema.json` and its values reflect the
+      repository. The type and maturity of the repository are not in the
+      manifest (GEN-005).
     rationale: |
-      Every rule applies unless a reviewed change says otherwise, so no
-      repository falls out of scope by accident. The experimental phase is
-      time-boxed for the same reason as exceptions: a prototype must not
-      stay exempt forever.
+      An exception or an option changes in the same pull request as the
+      code it concerns, and is reviewed by the maintainers of the project.
     check:
       method: automated
       layers: [ci, audit]
@@ -106,3 +102,36 @@ rules:
       checker: exceptions
     fix:
       method: manual
+
+  - id: GEN-005
+    title: Repository profile is declared in org-infra
+    level: must
+    status: proposed
+    requirement: |
+      The type and maturity of a repository are declared in org-infra and
+      applied as the repository custom properties `cadoles-type`,
+      `cadoles-maturity` and, for experimental repositories,
+      `cadoles-experimental-until`. Changing them is a pull request to
+      org-infra.
+
+      A repository without a type matches every type restriction, and one
+      without a maturity is treated as stable. `experimental` requires a
+      `cadoles-experimental-until` date at most 12 months away. Past that
+      date, the repository is treated as stable until org-infra is updated.
+    rationale: |
+      Type and maturity are commitments of the organization: they are set
+      when the repository is created (ORG-002) and drive GitHub settings
+      such as rulesets and topics. Declared once in org-infra, they are
+      visible and filterable across the organization, and every workflow
+      reads them from its own repository without extra permissions. Every
+      rule applies unless a reviewed change says otherwise, and the
+      experimental phase is time-boxed so that a prototype does not stay
+      exempt forever.
+    check:
+      method: automated
+      layers: [audit]
+      checker: profile
+      notes: The audit reports missing profiles and past experimental dates.
+    fix:
+      method: manual
+      hint: A pull request to org-infra.

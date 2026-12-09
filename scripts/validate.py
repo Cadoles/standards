@@ -64,8 +64,6 @@ def check_manifest(v: Draft202012Validator, manifest: dict, rules: dict, languag
     for lang in manifest.get("languages", []):
         if lang not in languages:
             errors.append(f"{label}: unknown language {lang}")
-    if "experimental_until" in manifest:
-        errors += check_date(manifest["experimental_until"], f"{label}: experimental_until")
     for exc in manifest.get("exceptions", []):
         if exc["rule"] not in rules:
             errors.append(f"{label}: exception for unknown rule {exc['rule']}")

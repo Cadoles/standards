@@ -53,3 +53,4 @@ from the actual state would not be trustworthy.
 | 2026-12-08 | Decision 6: no numeric vulnerability response timelines; best-effort handling via GitHub security advisories (SEC-003). |
 | 2026-12-08 | Decision 7: Dependabot is the dependency update tool; its configuration is kept in sync by the conformance tool (SEC-004). To reconsider in favor of Renovate if pull request noise or hard-coded tool versions become a problem. |
 | 2026-12-08 | Decision 8: Make is the task runner, used as a plain command runner (DEV-002). To reconsider in favor of Task if native Windows development or shared remote tasks become needed. |
+| 2026-12-09 | Decision 10: repository type and maturity are declared in org-infra and applied as GitHub custom properties; the repository manifest is optional and holds exceptions and options that change with the code (GEN-003, GEN-005, ORG-002). |

@@ -2,7 +2,7 @@
 
 # Rules
 
-80 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+81 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -14,6 +14,7 @@ Rules that apply to every repository and every contribution.
 | [GEN-002](general.md#gen-002) | Documentation translations are optional and secondary | MAY | All repositories |
 | [GEN-003](general.md#gen-003) | Repository manifest is valid when present | MUST | All repositories |
 | [GEN-004](general.md#gen-004) | Exceptions are explicit, justified and kept current | MUST | All repositories |
+| [GEN-005](general.md#gen-005) | Repository profile is declared in org-infra | MUST | All repositories |
 
 ## [Organization](organization.md)
 

@@ -5,25 +5,36 @@ whether they apply. The profile has four parts:
 
 | Part | Source | When not declared |
 |---|---|---|
-| Type | `type` in the manifest | Every type restriction matches. |
-| Maturity | `maturity` in the manifest | `stable` |
+| Type | `cadoles-type` custom property | Every type restriction matches. |
+| Maturity | `cadoles-maturity` custom property | `stable` |
 | Visibility | GitHub | Always known. |
 | Languages | Detected from the files (`go.mod`, ...) | Detection is used. |
 
+## Type and maturity
+
+Type and maturity are declared in `Cadoles/org-infra`, with the rest of
+the repository settings, and applied as GitHub custom properties
+(GEN-005):
+
+| Property | Values |
+|---|---|
+| `cadoles-type` | One of the [types](#types). |
+| `cadoles-maturity` | One of the [maturity levels](#maturity). |
+| `cadoles-experimental-until` | Date (`YYYY-MM-DD`), required when the maturity is `experimental`. |
+
+Changing them is a pull request to org-infra. Workflows read them from
+their own repository through the GitHub API, with no extra permission.
+
 ## Manifest
 
-The manifest `.github/cadoles.yml` is optional (GEN-003). Without it,
-every rule applies. A repository adds one only to narrow the rules that
-apply, to pin a version of the standards, to configure its documentation or
-to declare [exceptions](exceptions.md). Like exceptions, a change to `type`
-or `maturity` goes through the normal review of the pull request.
+The manifest `.github/cadoles.yml` is optional (GEN-003). It holds what
+changes with the code: [exceptions](exceptions.md), documentation options,
+the targeted version of the standards and, when detection is wrong, the
+languages.
 
 ```yaml
 # yaml-language-server: $schema=https://cadoles.github.io/standards/schemas/manifest.schema.json
 standards: v1
-type: service
-maturity: experimental
-experimental_until: 2027-06-30
 docs:
   translations: [fr]
 ```
@@ -53,9 +64,9 @@ The values are defined in [`profiles.yaml`](https://github.com/Cadoles/standards
 | `stable` | Released and supported. Every applicable rule applies. The default. |
 | `maintenance` | Security and bug fixes only. Same rules as `stable`, and the README says so. |
 
-The experimental phase is time-boxed: `experimental_until` is at most 12
-months away, and past that date the repository is treated as `stable`.
-Extending it is a new pull request, reviewed like an exception renewal.
+The experimental phase is time-boxed: `cadoles-experimental-until` is at
+most 12 months away, and past that date the repository is treated as
+`stable`. Extending it is a new pull request to org-infra.
 
 Archived repositories are outside the scope of conformance, except
 [REPO-011](rules/repository.md#repo-011).

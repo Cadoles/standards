@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://cadoles.github.io/standards/schemas/manifest.schema.json",
   "title": "Cadoles repository manifest",
-  "description": "Optional file at .github/cadoles.yml. Without it, every rule applies: the repository is treated as stable, every type restriction matches, languages are detected and the license is read from LICENSE. The manifest narrows the applicable rules and records approved exceptions.",
+  "description": "Optional file at .github/cadoles.yml (GEN-003). Holds what changes with the code: exceptions, documentation options, the targeted version of the standards and language overrides. Type and maturity are custom properties set by org-infra (GEN-005).",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -11,24 +11,11 @@
       "pattern": "^v[0-9]+$",
       "description": "Major version of the standards the repository targets. Omitted means the latest version."
     },
-    "type": {
-      "enum": ["library", "service", "cli", "docs", "infra", "tooling", "template"],
-      "description": "Narrows the rules to those for this type. Omitted means every type restriction matches."
-    },
     "languages": {
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
       "description": "Detected from the repository files when omitted. When declared, the audit compares it with detection. Each language must have a profile in profiles.yaml (DEV-001)."
-    },
-    "maturity": {
-      "enum": ["experimental", "stable", "maintenance"],
-      "description": "Omitted means stable. experimental requires experimental_until."
-    },
-    "experimental_until": {
-      "type": "string",
-      "format": "date",
-      "description": "End of the experimental phase, at most 12 months away. Past this date the repository is treated as stable."
     },
     "license": {
       "type": "string",
@@ -52,11 +39,6 @@
       "items": { "$ref": "#/$defs/exception" }
     }
   },
-  "if": {
-    "properties": { "maturity": { "const": "experimental" } },
-    "required": ["maturity"]
-  },
-  "then": { "required": ["experimental_until"] },
   "$defs": {
     "exception": {
       "type": "object",
