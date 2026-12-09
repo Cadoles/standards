@@ -21,9 +21,9 @@ types:
 maturity:
   experimental:
     description: >
-      Exploration or prototype. No stability promise, no release required.
-      Only rules without a maturity restriction apply. Declared with a
-      cadoles-experimental-until date at most 12 months away (GEN-005).
+      Exploration or prototype. No stability promise, no release required,
+      no deadline. Only rules without a maturity restriction apply. The
+      README says so, and releases are 0.y.z versions only (CI-007).
   stable:
     description: >
       Released and supported. The full rule set applies. The default when

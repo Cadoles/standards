@@ -2,7 +2,7 @@
 
 # Rules
 
-81 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+82 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -133,6 +133,7 @@ How projects build, test and release, using the shared workflows of Cadoles/acti
 | [CI-004](ci.md#ci-004) | Workflows are linted | MUST | All repositories |
 | [CI-005](ci.md#ci-005) | Semantic versioning and automated releases | MUST | Repositories with maturity: stable, maintenance |
 | [CI-006](ci.md#ci-006) | CI is reproducible locally | MUST | All repositories |
+| [CI-007](ci.md#ci-007) | Experimental repositories release only 0.y.z versions | MUST | Repositories with maturity: experimental |
 
 ## [Development](development.md)
 

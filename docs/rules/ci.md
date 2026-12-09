@@ -12,6 +12,7 @@ How projects build, test and release, using the shared workflows of Cadoles/acti
 | [CI-004](#ci-004) | Workflows are linted | MUST | All repositories |
 | [CI-005](#ci-005) | Semantic versioning and automated releases | MUST | Repositories with maturity: stable, maintenance |
 | [CI-006](#ci-006) | CI is reproducible locally | MUST | All repositories |
+| [CI-007](#ci-007) | Experimental repositories release only 0.y.z versions | MUST | Repositories with maturity: experimental |
 
 <a id="ci-001"></a>
 
@@ -130,3 +131,29 @@ inlining build logic, so that `lint`, `test` and `build` give the same
 result locally and in CI.
 
 **Rationale.** Contributors can fix a failing check without guessing what CI does.
+
+<a id="ci-007"></a>
+
+## CI-007: Experimental repositories release only 0.y.z versions
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | Repositories with maturity: experimental |
+| Checked by | automated (org audit), checker `releases` |
+| Fix | manual |
+
+An experimental repository that publishes releases uses only
+`0.y.z` versions. Releasing `1.0.0` declares the public API stable:
+the same change sets the maturity to `stable` in org-infra ([GEN-005](general.md#gen-005)).
+
+**Rationale.** Semantic Versioning already says that `0.y.z` versions make no
+stability promise. Using it as the boundary gives experiments as much
+time as they need, and makes the move to stable an explicit act.
+
+**How to fix.** Either set the maturity to stable in org-infra, or keep releasing 0.y.z versions.
+
+**References.**
+
+- <https://semver.org/#spec-item-4>

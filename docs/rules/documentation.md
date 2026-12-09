@@ -41,8 +41,9 @@ README, documentation site and changelog.
 7. `## Contributing`: link to the contributing guide.
 8. `## License`: SPDX identifier of the license and link to `LICENSE`.
 
-Other sections may be added between 5 and 7. Projects in `maintenance`
-state it right after the description.
+Other sections may be added between 5 and 7. Projects in
+`experimental` or `maintenance` maturity state it right after the
+description.
 
 **Rationale.** Newcomers find the same information in the same place in every
 project. Fixed English headings make the structure checkable.

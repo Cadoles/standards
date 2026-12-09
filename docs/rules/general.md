@@ -131,25 +131,33 @@ unused exceptions keeps both kinds current.
 | Fix | manual |
 
 The type and maturity of a repository are declared in org-infra and
-applied as the repository custom properties `cadoles-type`,
-`cadoles-maturity` and, for experimental repositories,
-`cadoles-experimental-until`. Changing them is a pull request to
-org-infra.
+applied as the repository custom properties `cadoles-type` and
+`cadoles-maturity`. Changing them is a pull request to org-infra.
 
 A repository without a type matches every type restriction, and one
-without a maturity is treated as stable. `experimental` requires a
-`cadoles-experimental-until` date at most 12 months away. Past that
-date, the repository is treated as stable until org-infra is updated.
+without a maturity is treated as stable.
+
+A repository may stay experimental as long as it needs to. Its README
+says so ([DOC-001](documentation.md#doc-001)) and it releases only `0.y.z` versions ([CI-007](ci.md#ci-007)).
+When an experimental repository shows signs of real use, such as
+other Cadoles repositories depending on it or published packages,
+the audit asks in its conformance issue whether it should become
+stable. This question is not a failure.
 
 **Rationale.** Type and maturity are commitments of the organization: they are set
 when the repository is created ([ORG-002](organization.md#org-002)) and drive GitHub settings
 such as rulesets and topics. Declared once in org-infra, they are
 visible and filterable across the organization, and every workflow
 reads them from its own repository without extra permissions. Every
-rule applies unless a reviewed change says otherwise, and the
-experimental phase is time-boxed so that a prototype does not stay
-exempt forever.
+rule applies unless a reviewed change says otherwise.
 
-**Check notes.** The audit reports missing profiles and past experimental dates.
+Some experiments take years to mature, without deserving to be
+archived, so the experimental phase has no deadline. What matters is
+that readers know it, and that a project others rely on does not keep
+the exemptions of a prototype unnoticed.
+
+**Check notes.** The audit reports missing profiles, and asks experimental
+repositories with signs of real use whether they should become
+stable.
 
 **How to fix.** A pull request to org-infra.

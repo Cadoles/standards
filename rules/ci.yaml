@@ -109,3 +109,27 @@ rules:
       layers: [review]
     fix:
       method: ai
+
+  - id: CI-007
+    title: Experimental repositories release only 0.y.z versions
+    level: must
+    status: proposed
+    applies_to:
+      maturity: [experimental]
+    requirement: |
+      An experimental repository that publishes releases uses only
+      `0.y.z` versions. Releasing `1.0.0` declares the public API stable:
+      the same change sets the maturity to `stable` in org-infra (GEN-005).
+    rationale: |
+      Semantic Versioning already says that `0.y.z` versions make no
+      stability promise. Using it as the boundary gives experiments as much
+      time as they need, and makes the move to stable an explicit act.
+    check:
+      method: automated
+      layers: [audit]
+      checker: releases
+    fix:
+      method: manual
+      hint: Either set the maturity to stable in org-infra, or keep releasing 0.y.z versions.
+    references:
+      - https://semver.org/#spec-item-4

@@ -20,7 +20,6 @@ the repository settings, and applied as GitHub custom properties
 |---|---|
 | `cadoles-type` | One of the [types](#types). |
 | `cadoles-maturity` | One of the [maturity levels](#maturity). |
-| `cadoles-experimental-until` | Date (`YYYY-MM-DD`), required when the maturity is `experimental`. |
 
 Changing them is a pull request to org-infra. Workflows read them from
 their own repository through the GitHub API, with no extra permission.
@@ -60,13 +59,15 @@ The values are defined in [`profiles.yaml`](https://github.com/Cadoles/standards
 
 | Maturity | Meaning |
 |---|---|
-| `experimental` | Prototype, no stability promise. Rules restricted to other maturities do not apply. |
+| `experimental` | Prototype, no stability promise. Rules restricted to other maturities do not apply. The README says so. |
 | `stable` | Released and supported. Every applicable rule applies. The default. |
 | `maintenance` | Security and bug fixes only. Same rules as `stable`, and the README says so. |
 
-The experimental phase is time-boxed: `cadoles-experimental-until` is at
-most 12 months away, and past that date the repository is treated as
-`stable`. Extending it is a new pull request to org-infra.
+The experimental phase has no deadline: some projects take years to
+mature. An experimental repository releases only `0.y.z` versions, as
+Semantic Versioning intends, and releasing `1.0.0` means moving to
+`stable` (CI-007). When an experimental repository is used by others, the
+audit asks whether it should become stable, without failing it.
 
 Archived repositories are outside the scope of conformance, except
 [REPO-011](rules/repository.md#repo-011).
