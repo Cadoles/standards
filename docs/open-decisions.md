@@ -33,6 +33,33 @@ To decide:
 Blocked until the organization audit exists: a badge that is not computed
 from the actual state would not be trustworthy.
 
+### Decision 13: merge method (REPO-004)
+
+Squash merging makes each pull request one commit on `main`, titled by the
+pull request (GIT-001). It only works well when a pull request holds one
+change: a refactoring and a feature go in two pull requests.
+
+Constraints from other rules:
+
+- **Rebase merge** is excluded: GitHub recreates the commits and cannot
+  sign them, so they fail GIT-003.
+- **Merge commits** are blocked by the linear history of REPO-005. GitHub
+  signs the merge commit itself, so allowing them only means relaxing that
+  part of REPO-005.
+- **Squash** loses the link between branches. A long-lived branch, such as
+  a maintenance branch merged into `main` regularly, then replays the same
+  conflicts at every merge.
+
+To decide:
+
+1. Is one change per pull request worth the extra work of splitting and
+   reviewing more pull requests?
+2. If not, are merge commits allowed everywhere, which means checking every
+   branch commit against Conventional Commits (GIT-002) instead of the pull
+   request title only?
+3. Are merge commits allowed for long-lived branches only, through a scoped
+   exception (GEN-004)?
+
 ## Taken
 
 | Date | Decision |

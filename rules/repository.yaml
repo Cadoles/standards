@@ -54,14 +54,21 @@ rules:
   - id: REPO-004
     title: Squash merge only
     level: must
-    status: proposed
+    status: draft
     requirement: |
       Only squash merging is enabled. The squash commit uses the pull request
       title and description. Head branches are deleted automatically after
-      merge.
+      merge. Changes that deserve separate commits go in separate pull
+      requests.
     rationale: |
       One commit per change keeps `main` readable and makes the pull request
       title the commit message, which GIT-001 then checks in a single place.
+      Rebase merging is not an option: GitHub cannot sign the commits it
+      rebases, which GIT-003 requires.
+    open_question: |
+      Decision 13 in docs/open-decisions.md: whether one change per pull
+      request is worth the extra work, and whether merge commits are allowed
+      for long-lived branches.
     check:
       method: automated
       layers: [github, audit]

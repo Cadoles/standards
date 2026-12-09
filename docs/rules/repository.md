@@ -79,17 +79,24 @@ The default branch is named `main`.
 | Property | Value |
 |---|---|
 | Level | **MUST** |
-| Status | proposed |
+| Status | draft |
 | Applies to | All repositories |
 | Checked by | automated (GitHub settings, org audit), checker `repo-settings` |
 | Fix | auto |
 
 Only squash merging is enabled. The squash commit uses the pull request
 title and description. Head branches are deleted automatically after
-merge.
+merge. Changes that deserve separate commits go in separate pull
+requests.
 
 **Rationale.** One commit per change keeps `main` readable and makes the pull request
 title the commit message, which [GIT-001](git.md#git-001) then checks in a single place.
+Rebase merging is not an option: GitHub cannot sign the commits it
+rebases, which [GIT-003](git.md#git-003) requires.
+
+**Open question.** Decision 13 in docs/open-decisions.md: whether one change per pull
+request is worth the extra work, and whether merge commits are allowed
+for long-lived branches. See [open decisions](../open-decisions.md).
 
 <a id="repo-005"></a>
 
