@@ -2,7 +2,7 @@
 
 # Rules
 
-86 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+87 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -153,6 +153,7 @@ Languages, tooling and code conventions. Language-specific details live in the l
 | [DEV-006](development.md#dev-006) | Dependencies are locked | MUST | All repositories |
 | [DEV-007](development.md#dev-007) | Tests run in CI | MUST | Repositories with types: library, service, cli, tooling |
 | [DEV-008](development.md#dev-008) | Local hooks are not a requirement | SHOULD NOT | All repositories |
+| [DEV-009](development.md#dev-009) | YAML is linted | MUST | All repositories |
 
 ## [AI agents](ai.md)
 

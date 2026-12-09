@@ -145,3 +145,24 @@ rules:
       layers: [review]
     fix:
       method: manual
+
+  - id: DEV-009
+    title: YAML is linted
+    level: must
+    status: proposed
+    requirement: |
+      All YAML files pass yamllint with the shared configuration from
+      `configs/yamllint.yaml`, through the `lint` target (DEV-002). The
+      shared configuration accepts the GitHub Actions `on:` key and does not
+      require a `---` document start.
+    rationale: |
+      YAML drives CI, configuration and these standards. Indentation and
+      duplicate key mistakes are silent in YAML and only show up at runtime.
+    check:
+      method: automated
+      layers: [ci]
+      checker: yamllint
+    fix:
+      method: ai
+    references:
+      - https://yamllint.readthedocs.io/

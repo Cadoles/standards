@@ -14,6 +14,7 @@ Languages, tooling and code conventions. Language-specific details live in the l
 | [DEV-006](#dev-006) | Dependencies are locked | MUST | All repositories |
 | [DEV-007](#dev-007) | Tests run in CI | MUST | Repositories with types: library, service, cli, tooling |
 | [DEV-008](#dev-008) | Local hooks are not a requirement | SHOULD NOT | All repositories |
+| [DEV-009](#dev-009) | YAML is linted | MUST | All repositories |
 
 <a id="dev-001"></a>
 
@@ -167,3 +168,27 @@ contribute. Optional hooks may be provided as a convenience, and never
 replace a CI check.
 
 **Rationale.** CI is the single source of truth; hooks are a convenience.
+
+<a id="dev-009"></a>
+
+## DEV-009: YAML is linted
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | automated (pull request CI), checker `yamllint` |
+| Fix | ai |
+
+All YAML files pass yamllint with the shared configuration from
+`configs/yamllint.yaml`, through the `lint` target ([DEV-002](#dev-002)). The
+shared configuration accepts the GitHub Actions `on:` key and does not
+require a `---` document start.
+
+**Rationale.** YAML drives CI, configuration and these standards. Indentation and
+duplicate key mistakes are silent in YAML and only show up at runtime.
+
+**References.**
+
+- <https://yamllint.readthedocs.io/>
