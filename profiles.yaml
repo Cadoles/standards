@@ -47,7 +47,7 @@ languages:
       tool: golangci-lint
       config: configs/go/.golangci.yml
     vulnerability_scanner: govulncheck
-    codeql: true
+    security_analyzer: gosec, enabled in the golangci-lint configuration
     lockfiles: [go.sum]
     ci_workflow: Cadoles/actions/.github/workflows/ci-go.yml
     template: Cadoles/template-go

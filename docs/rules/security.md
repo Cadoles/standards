@@ -12,7 +12,7 @@ Vulnerability handling, supply chain and repository security features. Several G
 | [SEC-004](#sec-004) | Automated dependency updates | MUST | All repositories |
 | [SEC-005](#sec-005) | Secret scanning with push protection | MUST | Repositories with visibility: public |
 | [SEC-006](#sec-006) | No secrets in the repository | MUST NOT | All repositories |
-| [SEC-007](#sec-007) | Static analysis | MUST | Repositories with visibility: public |
+| [SEC-007](#sec-007) | Static security analysis | MUST | All repositories |
 | [SEC-008](#sec-008) | Known vulnerabilities in dependencies fail CI | MUST | All repositories |
 | [SEC-009](#sec-009) | Workflows are hardened | MUST | All repositories |
 | [SEC-010](#sec-010) | OpenSSF Scorecard | SHOULD | Repositories with visibility: public |
@@ -156,23 +156,26 @@ secrets from GitHub environments or repository secrets.
 
 <a id="sec-007"></a>
 
-## SEC-007: Static analysis
+## SEC-007: Static security analysis
 
 | Property | Value |
 |---|---|
 | Level | **MUST** |
 | Status | proposed |
-| Applies to | Repositories with visibility: public |
-| Checked by | automated (pull request CI, org audit), checker `code-scanning` |
+| Applies to | All repositories |
+| Checked by | automated (pull request CI, org audit), checker `static-analysis` |
 | Fix | auto |
 
-CodeQL code scanning runs on pull requests and weekly on `main` for
-every language it supports. Languages without CodeQL support use the
-analyzer listed in their language profile.
+The security analyzer of the language profile runs on pull requests,
+through the `lint` target ([DEV-002](development.md#dev-002)) when the linter includes it.
+Profiles choose the tool the community of the language uses. Projects
+may add other analyzers, such as CodeQL.
 
-**Rationale.** Catches classes of vulnerabilities that review misses.
+**Rationale.** Catches classes of vulnerabilities that review misses. Developers
+already know the tools of their language and run them locally, and
+the same tools work on private repositories.
 
-**How to fix.** The shared security workflow enables it.
+**How to fix.** The shared CI workflow of the language runs it.
 
 <a id="sec-008"></a>
 

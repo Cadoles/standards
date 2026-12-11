@@ -75,16 +75,16 @@ Archived repositories are outside the scope of conformance, except
 ## Visibility
 
 Some rules apply to public repositories only, because the GitHub Free plan
-offers rulesets, secret scanning and code scanning on public repositories
-only. Private repositories are expected to be temporary (projects being
-prepared for publication).
+offers rulesets and secret scanning on public repositories only. Private
+repositories are expected to be temporary (projects being prepared for
+publication).
 
 ## Languages
 
 A language can be used only once it has a profile (DEV-001). A profile
 names the supported versions, the formatter, the linter and its shared
-configuration, the vulnerability scanner, the lockfiles, the shared CI
-workflow and the template repository.
+configuration, the security analyzer, the vulnerability scanner, the
+lockfiles, the shared CI workflow and the template repository.
 
 Current profiles: `go`.
 

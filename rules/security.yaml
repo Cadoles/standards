@@ -128,23 +128,25 @@ rules:
       hint: Rotate the secret first, then rewrite history if needed.
 
   - id: SEC-007
-    title: Static analysis
+    title: Static security analysis
     level: must
     status: proposed
-    applies_to:
-      visibility: [public]
     requirement: |
-      CodeQL code scanning runs on pull requests and weekly on `main` for
-      every language it supports. Languages without CodeQL support use the
-      analyzer listed in their language profile.
-    rationale: Catches classes of vulnerabilities that review misses.
+      The security analyzer of the language profile runs on pull requests,
+      through the `lint` target (DEV-002) when the linter includes it.
+      Profiles choose the tool the community of the language uses. Projects
+      may add other analyzers, such as CodeQL.
+    rationale: |
+      Catches classes of vulnerabilities that review misses. Developers
+      already know the tools of their language and run them locally, and
+      the same tools work on private repositories.
     check:
       method: automated
       layers: [ci, audit]
-      checker: code-scanning
+      checker: static-analysis
     fix:
       method: auto
-      hint: The shared security workflow enables it.
+      hint: The shared CI workflow of the language runs it.
 
   - id: SEC-008
     title: Known vulnerabilities in dependencies fail CI
