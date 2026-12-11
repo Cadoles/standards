@@ -39,11 +39,17 @@ rules:
         `tooling` and `template` projects.
       - `CC-BY-SA-4.0`: for `docs` projects.
 
-      Any other license is an exception (GEN-004), for example
+      Any other project license is an exception (GEN-004), for example
       `LGPL-3.0-or-later` for a library meant for wide adoption.
+
+      Without an exception, a project may put the parts that third parties
+      build on, such as a plugin interface, themes or examples, under more
+      permissive terms, as described in LIC-007. The rest of the project
+      stays under the project license.
     rationale: |
       Copyleft keeps derived work free. AGPL closes the network-service gap
-      of the GPL.
+      of the GPL. Applied to extension points, it would also decide the
+      license of every third-party plugin or theme, and discourage them.
     check:
       method: automated
       layers: [ci, audit]
@@ -137,3 +143,40 @@ rules:
       layers: [review]
     fix:
       method: manual
+
+  - id: LIC-007
+    title: More permissive parts are clearly delimited
+    level: must
+    status: proposed
+    requirement: |
+      A project that opens its extension points to other licenses (LIC-002)
+      uses one or both of these means:
+
+      - **Interface that extensions link to or call**: an additional
+        permission under section 7 of the GPL or AGPL, in a
+        `LICENSE.<subject>-exception` file at the repository root, for
+        example `LICENSE.plugin-exception`. It lists what the interface
+        contains, and the code of the interface stays under the project
+        license.
+      - **Files meant to be copied**, such as examples, starter plugins or
+        themes: `Apache-2.0` by default, or `MIT`. They live in their own
+        directory with its `LICENSE` file, or carry an SPDX header.
+
+      The `License` section of the README names each of these parts and its
+      terms. Offering the whole project under a permissive license as an
+      alternative is not allowed. Code from other contributors changes
+      terms only with their agreement.
+    rationale: |
+      Authors of extensions know what they may do without reading the whole
+      repository, and the core stays copyleft. Contributors keep their
+      copyright, since there is no CLA (GIT-006), so it is easier to set
+      these boundaries before accepting outside contributions.
+    check:
+      method: ai
+      layers: [review, audit]
+      checker: license-boundaries
+      notes: The wording of an exception is read by a person, not only by AI.
+    fix:
+      method: manual
+    references:
+      - https://www.gnu.org/licenses/gpl-3.0.html#section7

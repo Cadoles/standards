@@ -2,7 +2,7 @@
 
 # Rules
 
-87 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
+88 rules in 11 domains. Levels follow [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119): MUST and MUST NOT failures block conformance, SHOULD and SHOULD NOT failures are warnings.
 
 ## [General](general.md)
 
@@ -92,6 +92,7 @@ Cadoles publishes free software under strong copyleft licenses. These rules cove
 | [LIC-004](license.md#lic-004) | Dependencies use compatible licenses | MUST | All repositories |
 | [LIC-005](license.md#lic-005) | Non-free dependencies are forbidden | MUST NOT | All repositories |
 | [LIC-006](license.md#lic-006) | Third-party code keeps its notices | MUST | All repositories |
+| [LIC-007](license.md#lic-007) | More permissive parts are clearly delimited | MUST | All repositories |
 
 ## [Community health](community.md)
 

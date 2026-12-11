@@ -12,6 +12,7 @@ Cadoles publishes free software under strong copyleft licenses. These rules cove
 | [LIC-004](#lic-004) | Dependencies use compatible licenses | MUST | All repositories |
 | [LIC-005](#lic-005) | Non-free dependencies are forbidden | MUST NOT | All repositories |
 | [LIC-006](#lic-006) | Third-party code keeps its notices | MUST | All repositories |
+| [LIC-007](#lic-007) | More permissive parts are clearly delimited | MUST | All repositories |
 
 <a id="lic-001"></a>
 
@@ -54,11 +55,17 @@ of the license:
   `tooling` and `template` projects.
 - `CC-BY-SA-4.0`: for `docs` projects.
 
-Any other license is an exception ([GEN-004](general.md#gen-004)), for example
+Any other project license is an exception ([GEN-004](general.md#gen-004)), for example
 `LGPL-3.0-or-later` for a library meant for wide adoption.
 
+Without an exception, a project may put the parts that third parties
+build on, such as a plugin interface, themes or examples, under more
+permissive terms, as described in [LIC-007](#lic-007). The rest of the project
+stays under the project license.
+
 **Rationale.** Copyleft keeps derived work free. AGPL closes the network-service gap
-of the GPL.
+of the GPL. Applied to extension points, it would also decide the
+license of every third-party plugin or theme, and discourage them.
 
 <a id="lic-003"></a>
 
@@ -154,3 +161,44 @@ copyright and license notices, and is declared in `REUSE.toml` or
 with SPDX headers.
 
 **Rationale.** Required by virtually every free software license.
+
+<a id="lic-007"></a>
+
+## LIC-007: More permissive parts are clearly delimited
+
+| Property | Value |
+|---|---|
+| Level | **MUST** |
+| Status | proposed |
+| Applies to | All repositories |
+| Checked by | ai (review, org audit), checker `license-boundaries` |
+| Fix | manual |
+
+A project that opens its extension points to other licenses ([LIC-002](#lic-002))
+uses one or both of these means:
+
+- **Interface that extensions link to or call**: an additional
+  permission under section 7 of the GPL or AGPL, in a
+  `LICENSE.<subject>-exception` file at the repository root, for
+  example `LICENSE.plugin-exception`. It lists what the interface
+  contains, and the code of the interface stays under the project
+  license.
+- **Files meant to be copied**, such as examples, starter plugins or
+  themes: `Apache-2.0` by default, or `MIT`. They live in their own
+  directory with its `LICENSE` file, or carry an SPDX header.
+
+The `License` section of the README names each of these parts and its
+terms. Offering the whole project under a permissive license as an
+alternative is not allowed. Code from other contributors changes
+terms only with their agreement.
+
+**Rationale.** Authors of extensions know what they may do without reading the whole
+repository, and the core stays copyleft. Contributors keep their
+copyright, since there is no CLA ([GIT-006](git.md#git-006)), so it is easier to set
+these boundaries before accepting outside contributions.
+
+**Check notes.** The wording of an exception is read by a person, not only by AI.
+
+**References.**
+
+- <https://www.gnu.org/licenses/gpl-3.0.html#section7>
