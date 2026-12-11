@@ -146,7 +146,7 @@ Languages, tooling and code conventions. Language-specific details live in the l
 
 | Rule | Title | Level | Applies to |
 |---|---|---|---|
-| [DEV-001](development.md#dev-001) | Languages have a profile | MUST | All repositories |
+| [DEV-001](development.md#dev-001) | Languages of stable projects have a profile | MUST | Repositories with maturity: stable, maintenance |
 | [DEV-002](development.md#dev-002) | Standard task entry point | MUST | All repositories |
 | [DEV-003](development.md#dev-003) | Canonical formatting | MUST | All repositories |
 | [DEV-004](development.md#dev-004) | Shared linter configuration | MUST | All repositories |

@@ -68,8 +68,8 @@ Open a first pull request that brings the repository to the standards:
 - the shared CI workflow, replacing the Gitea CI configuration;
 - `AGENTS.md` ([AI-001](rules/ai.md#ai-001));
 - `.github/cadoles.yml` with the [exceptions](exceptions.md) the project
-  needs, for example a scoped DEV-001 exception for a language that has no
-  profile yet.
+  needs, for example a scoped DEV-001 exception for a stable project using
+  a language that has no profile yet.
 
 The conformance report lists what is missing.
 

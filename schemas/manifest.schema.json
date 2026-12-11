@@ -15,7 +15,7 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-      "description": "Detected from the repository files when omitted. When declared, the audit compares it with detection. Each language must have a profile in profiles.yaml (DEV-001)."
+      "description": "Detected from the repository files when omitted. When declared, the audit compares it with detection. In stable repositories, each language must have a profile in profiles.yaml (DEV-001)."
     },
     "license": {
       "type": "string",

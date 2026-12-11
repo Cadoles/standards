@@ -6,7 +6,7 @@ Languages, tooling and code conventions. Language-specific details live in the l
 
 | Rule | Title | Level | Applies to |
 |---|---|---|---|
-| [DEV-001](#dev-001) | Languages have a profile | MUST | All repositories |
+| [DEV-001](#dev-001) | Languages of stable projects have a profile | MUST | Repositories with maturity: stable, maintenance |
 | [DEV-002](#dev-002) | Standard task entry point | MUST | All repositories |
 | [DEV-003](#dev-003) | Canonical formatting | MUST | All repositories |
 | [DEV-004](#dev-004) | Shared linter configuration | MUST | All repositories |
@@ -18,13 +18,13 @@ Languages, tooling and code conventions. Language-specific details live in the l
 
 <a id="dev-001"></a>
 
-## DEV-001: Languages have a profile
+## DEV-001: Languages of stable projects have a profile
 
 | Property | Value |
 |---|---|
 | Level | **MUST** |
 | Status | proposed |
-| Applies to | All repositories |
+| Applies to | Repositories with maturity: stable, maintenance |
 | Checked by | automated (pull request CI, org audit), checker `languages` |
 | Fix | manual |
 
@@ -35,8 +35,21 @@ configuration and a template repository.
 Shell scripts, Dockerfiles, YAML, TOML, Markdown, CSS and HTML
 templates are supporting languages and need no profile.
 
-**Rationale.** Every language used in the organization has the same level of
-tooling, CI and security checks, instead of each project improvising.
+An experimental project may use any language. The profile must exist
+before the project becomes stable.
+
+Whatever the maturity, rules that rely on a language profile do not
+apply to a language without one. The other rules still do: the
+project fills the standard targets ([DEV-002](#dev-002)) with the usual tools of
+the language, and CI runs them ([CI-002](ci.md#ci-002)).
+
+**Rationale.** Every language of a supported project has the same level of tooling,
+CI and security checks, instead of each project improvising. An
+experiment is how a language proves its worth, and the experience it
+gives makes a better profile than one written beforehand.
+
+**Check notes.** The audit also lists the languages used without a profile and the
+projects using them, to show which profiles are worth writing.
 
 <a id="dev-002"></a>
 

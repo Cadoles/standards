@@ -22,8 +22,9 @@ maturity:
   experimental:
     description: >
       Exploration or prototype. No stability promise, no release required,
-      no deadline. Only rules without a maturity restriction apply. The
-      README says so, and releases are 0.y.z versions only (CI-007).
+      no deadline. Only rules without a maturity restriction apply, and any
+      language may be used (DEV-001). The README says so, and releases are
+      0.y.z versions only (CI-007).
   stable:
     description: >
       Released and supported. The full rule set applies. The default when
@@ -33,8 +34,8 @@ maturity:
       Security and bug fixes only, no new features. Same rules as stable.
       The README states the maintenance status.
 
-# A language can be used in a project only once its profile exists here
-# (DEV-001). Adding a language is a pull request to this file that also
+# A stable project uses only languages that have a profile here; experimental
+# projects may use any language (DEV-001). Adding a language is a pull request to this file that also
 # provides the shared CI workflow, the linter configuration and a template.
 languages:
   go:

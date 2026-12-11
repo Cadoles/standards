@@ -56,14 +56,11 @@ def check_date(value: str, label: str) -> list[str]:
     return []
 
 
-def check_manifest(v: Draft202012Validator, manifest: dict, rules: dict, languages: set) -> list[str]:
+def check_manifest(v: Draft202012Validator, manifest: dict, rules: dict) -> list[str]:
     label = ".github/cadoles.yml"
     errors = schema_errors(v, manifest, label)
     if errors:
         return errors
-    for lang in manifest.get("languages", []):
-        if lang not in languages:
-            errors.append(f"{label}: unknown language {lang}")
     for exc in manifest.get("exceptions", []):
         if exc["rule"] not in rules:
             errors.append(f"{label}: exception for unknown rule {exc['rule']}")
@@ -115,7 +112,7 @@ def main() -> int:
 
     manifest_path = ROOT / ".github" / "cadoles.yml"
     if manifest_path.exists():
-        errors += check_manifest(manifest_v, load_yaml(manifest_path) or {}, rules, languages)
+        errors += check_manifest(manifest_v, load_yaml(manifest_path) or {}, rules)
 
     for e in errors:
         print(f"error: {e}", file=sys.stderr)

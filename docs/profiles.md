@@ -81,8 +81,15 @@ publication).
 
 ## Languages
 
-A language can be used only once it has a profile (DEV-001). A profile
-names the supported versions, the formatter, the linter and its shared
+An experimental project may use any language. A language needs a profile
+before a project using it becomes stable (DEV-001). Until the profile
+exists, the rules that rely on it (formatter, linter, toolchain versions,
+lockfiles, security analyzer, vulnerability scanner) do not apply to that
+language; the project still provides the standard `make` targets (DEV-002)
+with the usual tools of the language, which are a good draft for the
+profile.
+
+A profile names the supported versions, the formatter, the linter and its shared
 configuration, the security analyzer, the vulnerability scanner, the
 lockfiles, the shared CI workflow and the template repository.
 

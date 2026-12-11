@@ -7,9 +7,11 @@ description: >
   the language profiles of profiles.yaml; rules here stay language-agnostic.
 rules:
   - id: DEV-001
-    title: Languages have a profile
+    title: Languages of stable projects have a profile
     level: must
     status: proposed
+    applies_to:
+      maturity: [stable, maintenance]
     requirement: |
       A project uses only languages that have an accepted profile in
       `profiles.yaml`. Adding a language is a pull request to the standards
@@ -17,13 +19,26 @@ rules:
       configuration and a template repository.
       Shell scripts, Dockerfiles, YAML, TOML, Markdown, CSS and HTML
       templates are supporting languages and need no profile.
+
+      An experimental project may use any language. The profile must exist
+      before the project becomes stable.
+
+      Whatever the maturity, rules that rely on a language profile do not
+      apply to a language without one. The other rules still do: the
+      project fills the standard targets (DEV-002) with the usual tools of
+      the language, and CI runs them (CI-002).
     rationale: |
-      Every language used in the organization has the same level of
-      tooling, CI and security checks, instead of each project improvising.
+      Every language of a supported project has the same level of tooling,
+      CI and security checks, instead of each project improvising. An
+      experiment is how a language proves its worth, and the experience it
+      gives makes a better profile than one written beforehand.
     check:
       method: automated
       layers: [ci, audit]
       checker: languages
+      notes: |
+        The audit also lists the languages used without a profile and the
+        projects using them, to show which profiles are worth writing.
     fix:
       method: manual
 
