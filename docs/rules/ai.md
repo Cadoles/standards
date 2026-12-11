@@ -10,7 +10,7 @@ Agent instruction files (AGENTS.md, CLAUDE.md and similar), agent configuration 
 | [AI-002](#ai-002) | Tool-specific files reference AGENTS.md | MUST | All repositories |
 | [AI-003](#ai-003) | No sensitive information in agent files | MUST NOT | All repositories |
 | [AI-004](#ai-004) | Personal agent settings are not committed | MUST NOT | All repositories |
-| [AI-005](#ai-005) | Shared skills and MCP servers are vetted | SHOULD | All repositories |
+| [AI-005](#ai-005) | Skills and MCP servers are vetted and portable | SHOULD | All repositories |
 | [AI-006](#ai-006) | Humans are accountable for AI-assisted contributions | MUST | All repositories |
 
 <a id="ai-001"></a>
@@ -102,7 +102,7 @@ and do not grant unrestricted permissions such as `Bash(*)`.
 
 <a id="ai-005"></a>
 
-## AI-005: Shared skills and MCP servers are vetted
+## AI-005: Skills and MCP servers are vetted and portable
 
 | Property | Value |
 |---|---|
@@ -113,12 +113,26 @@ and do not grant unrestricted permissions such as `Bash(*)`.
 | Fix | manual |
 
 Organization-wide skills and plugins come from `Cadoles/agent-skills`,
-where they are reviewed like code. Project-specific skills live in the
-repository (`.claude/skills/`) and go through normal review. MCP
-servers configured in the repository (`.mcp.json`) come from the
-allowlist in `Cadoles/agent-skills`.
+where they are reviewed like code. Project-specific skills live in
+`.agents/skills/<name>/` and go through normal review. For a tool
+that does not read this directory, a relative symbolic link points to
+the skill, for example `.claude/skills/<name>` for Claude Code; the
+skill is never copied.
+
+Skills follow the Agent Skills standard. They may use options
+specific to one tool, as long as they also work without them.
+
+MCP servers configured in the repository, whatever the tool (for
+example `.mcp.json`), come from the allowlist in
+`Cadoles/agent-skills`.
 
 **Rationale.** Skills and MCP servers execute with the contributor's permissions.
+Contributors choose their agent, so skills have a single source that
+every agent can use, like the instructions of AGENTS.md ([AI-002](#ai-002)).
+
+**References.**
+
+- <https://agentskills.io/specification>
 
 <a id="ai-006"></a>
 

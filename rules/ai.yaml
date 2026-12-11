@@ -86,22 +86,35 @@ rules:
       method: auto
 
   - id: AI-005
-    title: Shared skills and MCP servers are vetted
+    title: Skills and MCP servers are vetted and portable
     level: should
     status: proposed
     requirement: |
       Organization-wide skills and plugins come from `Cadoles/agent-skills`,
-      where they are reviewed like code. Project-specific skills live in the
-      repository (`.claude/skills/`) and go through normal review. MCP
-      servers configured in the repository (`.mcp.json`) come from the
-      allowlist in `Cadoles/agent-skills`.
-    rationale: Skills and MCP servers execute with the contributor's permissions.
+      where they are reviewed like code. Project-specific skills live in
+      `.agents/skills/<name>/` and go through normal review. For a tool
+      that does not read this directory, a relative symbolic link points to
+      the skill, for example `.claude/skills/<name>` for Claude Code; the
+      skill is never copied.
+
+      Skills follow the Agent Skills standard. They may use options
+      specific to one tool, as long as they also work without them.
+
+      MCP servers configured in the repository, whatever the tool (for
+      example `.mcp.json`), come from the allowlist in
+      `Cadoles/agent-skills`.
+    rationale: |
+      Skills and MCP servers execute with the contributor's permissions.
+      Contributors choose their agent, so skills have a single source that
+      every agent can use, like the instructions of AGENTS.md (AI-002).
     check:
       method: automated
       layers: [ci, audit]
       checker: agent-files
     fix:
       method: manual
+    references:
+      - https://agentskills.io/specification
 
   - id: AI-006
     title: Humans are accountable for AI-assisted contributions

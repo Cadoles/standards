@@ -166,5 +166,5 @@ Agent instruction files (AGENTS.md, CLAUDE.md and similar), agent configuration 
 | [AI-002](ai.md#ai-002) | Tool-specific files reference AGENTS.md | MUST | All repositories |
 | [AI-003](ai.md#ai-003) | No sensitive information in agent files | MUST NOT | All repositories |
 | [AI-004](ai.md#ai-004) | Personal agent settings are not committed | MUST NOT | All repositories |
-| [AI-005](ai.md#ai-005) | Shared skills and MCP servers are vetted | SHOULD | All repositories |
+| [AI-005](ai.md#ai-005) | Skills and MCP servers are vetted and portable | SHOULD | All repositories |
 | [AI-006](ai.md#ai-006) | Humans are accountable for AI-assisted contributions | MUST | All repositories |
