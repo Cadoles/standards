@@ -11,6 +11,8 @@ conformance tool, the org-wide audit and the AI skills.
 - `rules/`: one YAML file per domain, validated by `schemas/rules.schema.json`.
 - `profiles.yaml`: repository types, maturity levels, language profiles.
 - `schemas/`: JSON Schemas for rule files and repository manifests.
+- `configs/`: shared linter configurations used by every repository
+  (`yamllint.yaml`, `markdownlint.yaml`, `<language>/`).
 - `docs/`: handbook pages. `docs/rules/` is generated from `rules/`.
 - `scripts/validate.py`: validates rules, profiles and the manifest.
 - `scripts/gen_docs.py`: generates `docs/rules/`.
@@ -19,10 +21,11 @@ conformance tool, the org-wide audit and the AI skills.
 
 ## Commands
 
-Dependencies: `pip install -r requirements.txt`.
+Dependencies: `pip install -r requirements.txt`, and Node.js for `npx`.
 
 - `make fmt`: regenerate `docs/rules/` from `rules/`.
-- `make lint`: validate rules, profiles and the manifest.
+- `make lint`: validate rules, profiles and the manifest, and lint YAML and
+  Markdown with the configurations of `configs/`.
 - `make test`: check that `docs/rules/` is up to date.
 - `make docs`: build the site into `site/` (strict mode).
 - `make serve`: preview the site locally.

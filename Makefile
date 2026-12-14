@@ -1,4 +1,5 @@
 PYTHON ?= python3
+MARKDOWNLINT ?= npx --yes markdownlint-cli2@0.24.2
 ZENSICAL ?= zensical
 
 .DEFAULT_GOAL := help
@@ -11,8 +12,10 @@ help: ## List the available targets
 fmt: ## Regenerate the rule pages from rules/*.yaml
 	$(PYTHON) scripts/gen_docs.py
 
-lint: ## Validate rules, profiles and the manifest against the schemas
+lint: ## Validate rules, profiles and the manifest, and lint YAML and Markdown
 	$(PYTHON) scripts/validate.py
+	$(PYTHON) -m yamllint -c configs/yamllint.yaml .
+	$(MARKDOWNLINT) --config configs/markdownlint.yaml "**/*.md" "#site"
 
 test: ## Check that the generated rule pages are up to date
 	$(PYTHON) scripts/gen_docs.py --check
