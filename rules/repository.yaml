@@ -77,21 +77,27 @@ rules:
       method: auto
 
   - id: REPO-005
-    title: Default branch is protected by a ruleset
+    title: Default branch is protected by rulesets
     level: must
     status: proposed
     applies_to:
       visibility: [public]
     requirement: |
-      A repository ruleset managed by org-infra protects `main`:
-      changes go through pull requests, required status checks pass
-      (CI-002), commits are signed (GIT-003), history is linear, force
-      pushes and deletion are blocked. Only the org-infra GitHub App may
-      bypass it.
+      Two repository rulesets managed by org-infra protect `main`:
+
+      - **Integrity**: required status checks pass (CI-002), commits are
+        signed (GIT-003), history is linear, force pushes and deletion are
+        blocked. Only the org-infra GitHub App may bypass it.
+      - **Review**: changes go through pull requests, with the approvals
+        of REPO-006. Only the org-infra GitHub App and, as REPO-006
+        allows, a single maintainer may bypass it.
     rationale: |
       This is the only layer that actually prevents a change instead of
-      reporting it. On the GitHub Free plan rulesets are enforced on public
-      repositories only, hence the visibility restriction.
+      reporting it. A bypass skips every rule of a ruleset: keeping review
+      apart from integrity lets a maintainer merge without an approval
+      while signatures and history are still enforced. On the GitHub Free
+      plan rulesets are enforced on public repositories only, hence the
+      visibility restriction.
     check:
       method: automated
       layers: [github, audit]
@@ -104,23 +110,29 @@ rules:
   - id: REPO-006
     title: Pull requests are reviewed
     level: must
-    status: draft
+    status: proposed
     applies_to:
       visibility: [public]
       maturity: [stable, maintenance]
     requirement: |
-      The `main` ruleset requires one approving review from someone other
-      than the author, and dismisses approvals when new commits are pushed.
-      Projects may require more.
-    rationale: A second pair of eyes is the main quality and security control.
-    open_question: |
-      Decision 15 in docs/open-decisions.md: projects with a single
-      maintainer, or that only some developers can review, and who may
-      approve pull requests.
+      The review ruleset of `main` (REPO-005) requires one approving review
+      from a code owner (REPO-008) other than the author, and dismisses
+      approvals when new commits are pushed. Projects may require more.
+
+      When a repository has a single maintainer, that maintainer bypasses
+      the review ruleset in `pull_request` mode: they still open a pull
+      request, and may merge it without approval. GitHub records the
+      bypass. Repositories with several maintainers have no bypass: the
+      maintainers review each other.
+    rationale: |
+      A second pair of eyes is the main quality and security control, and
+      the maintainers know the project best. On a project only one person
+      can review, requiring an approval only leads to approvals given
+      without reading.
     check:
       method: automated
       layers: [github, audit]
-      checker: ruleset-main
+      checker: ruleset-review
     fix:
       method: auto
 
@@ -146,10 +158,11 @@ rules:
     level: must
     status: proposed
     requirement: |
-      `.github/CODEOWNERS` names one or more maintainers of the project,
-      directly by GitHub login (not by team), for every path. No file is
-      reserved to a specific group: any developer of the organization may
-      approve and merge any pull request.
+      `.github/CODEOWNERS` names the maintainers of the project, directly
+      by GitHub login (not by team), for the whole repository: the same
+      maintainers approve every pull request (REPO-006). org-infra declares
+      the maintainers and writes the file, together with the bypass of
+      REPO-006, so that they never disagree (ORG-002).
     rationale: |
       Reviews are requested automatically from the people who know the
       project, and newcomers see at once whom to ask.

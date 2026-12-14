@@ -51,7 +51,7 @@ visible.
 
 Members cannot create repositories from the GitHub UI. A new or
 imported repository is a pull request to org-infra declaring its
-name, type, maturity, owning team and either its template or, for a
+name, type, maturity, maintainers and either its template or, for a
 repository imported from another forge, its origin ([REPO-012](repository.md#repo-012)).
 org-infra defines the custom
 properties of the organization and applies the type and maturity to
@@ -98,7 +98,9 @@ settings.
 
 The base permission for members is `read`. Developers get `write` on
 repositories through a single team containing every developer, which
-lets them approve and merge any pull request. Admin access is limited
+lets them contribute to every project and merge approved pull
+requests; approvals come from the maintainers of each project
+([REPO-006](repository.md#repo-006)). Admin access is limited
 to organization owners. The developers team does not get `maintain`,
 because repository settings are owned by org-infra ([ORG-001](#org-001)).
 Outside collaborators are allowed only with a documented reason in
