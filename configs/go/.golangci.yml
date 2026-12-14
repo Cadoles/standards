@@ -1,0 +1,35 @@
+# Shared golangci-lint configuration (DEV-004). Projects may enable more
+# linters or stricter settings; disabling one is an exception (GEN-004).
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - bodyclose
+    - copyloopvar
+    - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - noctx
+    - nolintlint
+    - rowserrcheck
+    - sqlclosecheck
+    - unconvert
+    - usestdlibvars
+  settings:
+    misspell:
+      locale: US
+    nolintlint:
+      # Inline suppressions name the linter and say why (DEV-004).
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    generated: lax
+    rules:
+      - path: _test\.go
+        linters: [gosec, noctx]
+
+formatters:
+  enable:
+    - gofmt
