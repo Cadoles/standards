@@ -43,7 +43,7 @@ An exception needs `expires`, `scope`, or both:
 - **Whole rule**: an exception without `scope` always has `expires`.
 
 Adding an exception goes through the normal review of the pull request: a
-colleague approves it like any other change. The exception stays visible in
+maintainer of the project approves it like any other change. The exception stays visible in
 the manifest and in the audit dashboard.
 
 ## Lifecycle

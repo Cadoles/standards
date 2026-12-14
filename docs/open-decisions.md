@@ -60,49 +60,6 @@ To decide:
 3. Are merge commits allowed for long-lived branches only, through a scoped
    exception (GEN-004)?
 
-### Decision 15: maintainers merging their own pull requests (REPO-006)
-
-REPO-006 requires one approval from someone other than the author. Some
-projects are the work of a single person, and on others no other developer
-has the skills to review. The author cannot approve their own pull request
-on GitHub, so these projects are blocked, and forcing an approval leads to
-approvals given without reading.
-
-Proposal discussed:
-
-- **Who approves**: only the maintainers listed in `CODEOWNERS` approve
-  pull requests (ruleset option "Require review from Code Owners"). This
-  revises Decision 5, where any developer may approve any pull request.
-- **Two rulesets on `main`**: a bypass skips every rule of a ruleset, so
-  REPO-005 is split into an integrity ruleset (status checks, signatures,
-  linear history, no force push or deletion; bypassed by the org-infra App
-  only) and a review ruleset (pull request, code owner approval; bypassed
-  by maintainers).
-- **Bypass mode**: maintainers bypass the review ruleset with
-  `bypass_mode: pull_request`. They still open a pull request and can merge
-  it without approval, and GitHub records the bypass. The `exempt` mode is
-  not used: it would let them push to `main` without a pull request, and
-  GitHub records nothing.
-- **Bypass actor**: rulesets accept users as bypass actors, so maintainers
-  are listed by login. There is no "code owners" actor.
-- **Maintainers in org-infra**: org-infra declares the maintainers of each
-  repository, writes `CODEOWNERS` (REPO-008, ORG-002) and fills the bypass
-  list from the same data, so the ruleset and the file never disagree.
-
-To decide:
-
-1. Is it acceptable that a maintainer validates their own work?
-2. If so, who bypasses the review ruleset:
-   - **the maintainer of a single-maintainer project only**: where there
-     are several maintainers, they review each other;
-   - **every maintainer**: maintainers never need a review on their
-     projects, and only contributions from other developers are reviewed;
-   - **nobody, with no required approval**: any developer merges, as
-     today until this decision is taken.
-
-No GitHub plan lets an author approve their own pull request, and every
-mechanism above works on the Free plan for public repositories.
-
 ## Taken
 
 | Date | Decision |
@@ -128,3 +85,4 @@ mechanism above works on the Free plan for public repositories.
 | 2026-12-09 | Decision 14: GitHub projects track their work in GitHub issues only, with no external ticketing tool. Pull requests reference the issues they close and the pull requests they depend on (REPO-013, GIT-007). |
 | 2026-12-11 | Decision 16: projects stay under a copyleft license, but may open their extension points (plugin interface, themes, examples) to more permissive terms, through a GPL/AGPL section 7 permission or Apache-2.0/MIT files (LIC-002, LIC-007). |
 | 2026-12-11 | Decision 17: experimental projects may use any language; a language profile is required only for a project to become stable (DEV-001). |
+| 2026-12-14 | Decision 15: only the maintainers listed in `CODEOWNERS` approve pull requests, which revises Decision 5. `main` has an integrity ruleset, bypassed by the org-infra App only, and a review ruleset; a single maintainer bypasses the review ruleset in `pull_request` mode and merges their own pull requests. org-infra declares the maintainers and writes `CODEOWNERS` (REPO-005, REPO-006, REPO-008, ORG-002, ORG-004). |

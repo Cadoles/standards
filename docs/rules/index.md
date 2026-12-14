@@ -39,7 +39,7 @@ Repository settings and layout. Settings are applied by org-infra; files are pro
 | [REPO-002](repository.md#repo-002) | Description and topics are set | MUST | All repositories |
 | [REPO-003](repository.md#repo-003) | Default branch is main | MUST | All repositories |
 | [REPO-004](repository.md#repo-004) | Squash merge only | MUST | All repositories |
-| [REPO-005](repository.md#repo-005) | Default branch is protected by a ruleset | MUST | Repositories with visibility: public |
+| [REPO-005](repository.md#repo-005) | Default branch is protected by rulesets | MUST | Repositories with visibility: public |
 | [REPO-006](repository.md#repo-006) | Pull requests are reviewed | MUST | Repositories with maturity: stable, maintenance; visibility: public |
 | [REPO-007](repository.md#repo-007) | Release tags are protected | MUST | Repositories with visibility: public |
 | [REPO-008](repository.md#repo-008) | CODEOWNERS is present | MUST | All repositories |

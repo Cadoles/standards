@@ -10,7 +10,7 @@ Repository settings and layout. Settings are applied by org-infra; files are pro
 | [REPO-002](#repo-002) | Description and topics are set | MUST | All repositories |
 | [REPO-003](#repo-003) | Default branch is main | MUST | All repositories |
 | [REPO-004](#repo-004) | Squash merge only | MUST | All repositories |
-| [REPO-005](#repo-005) | Default branch is protected by a ruleset | MUST | Repositories with visibility: public |
+| [REPO-005](#repo-005) | Default branch is protected by rulesets | MUST | Repositories with visibility: public |
 | [REPO-006](#repo-006) | Pull requests are reviewed | MUST | Repositories with maturity: stable, maintenance; visibility: public |
 | [REPO-007](#repo-007) | Release tags are protected | MUST | Repositories with visibility: public |
 | [REPO-008](#repo-008) | CODEOWNERS is present | MUST | All repositories |
@@ -101,7 +101,7 @@ for long-lived branches. See [open decisions](../open-decisions.md).
 
 <a id="repo-005"></a>
 
-## REPO-005: Default branch is protected by a ruleset
+## REPO-005: Default branch is protected by rulesets
 
 | Property | Value |
 |---|---|
@@ -111,15 +111,21 @@ for long-lived branches. See [open decisions](../open-decisions.md).
 | Checked by | automated (GitHub settings, org audit), checker `ruleset-main` |
 | Fix | auto |
 
-A repository ruleset managed by org-infra protects `main`:
-changes go through pull requests, required status checks pass
-([CI-002](ci.md#ci-002)), commits are signed ([GIT-003](git.md#git-003)), history is linear, force
-pushes and deletion are blocked. Only the org-infra GitHub App may
-bypass it.
+Two repository rulesets managed by org-infra protect `main`:
+
+- **Integrity**: required status checks pass ([CI-002](ci.md#ci-002)), commits are
+  signed ([GIT-003](git.md#git-003)), history is linear, force pushes and deletion are
+  blocked. Only the org-infra GitHub App may bypass it.
+- **Review**: changes go through pull requests, with the approvals
+  of [REPO-006](#repo-006). Only the org-infra GitHub App and, as [REPO-006](#repo-006)
+  allows, a single maintainer may bypass it.
 
 **Rationale.** This is the only layer that actually prevents a change instead of
-reporting it. On the GitHub Free plan rulesets are enforced on public
-repositories only, hence the visibility restriction.
+reporting it. A bypass skips every rule of a ruleset: keeping review
+apart from integrity lets a maintainer merge without an approval
+while signatures and history are still enforced. On the GitHub Free
+plan rulesets are enforced on public repositories only, hence the
+visibility restriction.
 
 **References.**
 
@@ -132,20 +138,25 @@ repositories only, hence the visibility restriction.
 | Property | Value |
 |---|---|
 | Level | **MUST** |
-| Status | draft |
+| Status | proposed |
 | Applies to | Repositories with maturity: stable, maintenance; visibility: public |
-| Checked by | automated (GitHub settings, org audit), checker `ruleset-main` |
+| Checked by | automated (GitHub settings, org audit), checker `ruleset-review` |
 | Fix | auto |
 
-The `main` ruleset requires one approving review from someone other
-than the author, and dismisses approvals when new commits are pushed.
-Projects may require more.
+The review ruleset of `main` ([REPO-005](#repo-005)) requires one approving review
+from a code owner ([REPO-008](#repo-008)) other than the author, and dismisses
+approvals when new commits are pushed. Projects may require more.
 
-**Rationale.** A second pair of eyes is the main quality and security control.
+When a repository has a single maintainer, that maintainer bypasses
+the review ruleset in `pull_request` mode: they still open a pull
+request, and may merge it without approval. GitHub records the
+bypass. Repositories with several maintainers have no bypass: the
+maintainers review each other.
 
-**Open question.** Decision 15 in docs/open-decisions.md: who may approve pull
-requests, and whether maintainers may merge their own, in particular
-on projects with a single maintainer. See [open decisions](../open-decisions.md).
+**Rationale.** A second pair of eyes is the main quality and security control, and
+the maintainers know the project best. On a project only one person
+can review, requiring an approval only leads to approvals given
+without reading.
 
 <a id="repo-007"></a>
 
@@ -176,10 +187,11 @@ maintainers can create them, and they cannot be moved or deleted.
 | Checked by | automated (pull request CI, org audit), checker `codeowners` |
 | Fix | auto |
 
-`.github/CODEOWNERS` names one or more maintainers of the project,
-directly by GitHub login (not by team), for every path. No file is
-reserved to a specific group: any developer of the organization may
-approve and merge any pull request.
+`.github/CODEOWNERS` names the maintainers of the project, directly
+by GitHub login (not by team), for the whole repository: the same
+maintainers approve every pull request ([REPO-006](#repo-006)). org-infra declares
+the maintainers and writes the file, together with the bypass of
+[REPO-006](#repo-006), so that they never disagree ([ORG-002](organization.md#org-002)).
 
 **Rationale.** Reviews are requested automatically from the people who know the
 project, and newcomers see at once whom to ask.
