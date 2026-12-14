@@ -143,9 +143,9 @@ Projects may require more.
 
 **Rationale.** A second pair of eyes is the main quality and security control.
 
-**Open question.** Decision 15 in docs/open-decisions.md: projects with a single
-maintainer, or that only some developers can review, and who may
-approve pull requests. See [open decisions](../open-decisions.md).
+**Open question.** Decision 15 in docs/open-decisions.md: who may approve pull
+requests, and whether maintainers may merge their own, in particular
+on projects with a single maintainer. See [open decisions](../open-decisions.md).
 
 <a id="repo-007"></a>
 
