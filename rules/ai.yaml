@@ -3,8 +3,8 @@ domain: ai
 prefix: AI
 title: AI agents
 description: >
-  Agent instruction files (AGENTS.md, CLAUDE.md and similar), agent
-  configuration committed to repositories, and AI-assisted contributions.
+  Agent instruction files (AGENTS.md, CLAUDE.md and similar), skills, agent
+  configuration, and AI-assisted contributions.
 rules:
   - id: AI-001
     title: AGENTS.md describes the project for agents
@@ -58,8 +58,8 @@ rules:
     level: must-not
     status: proposed
     requirement: |
-      Agent instruction files and committed agent configuration contain no
-      secrets, internal hostnames or URLs, customer names, or personal data.
+      Agent instruction files and skills contain no secrets, internal
+      hostnames or URLs, customer names, or personal data.
     rationale: These files are public and are also sent to third-party AI services.
     check:
       method: ai
@@ -69,15 +69,22 @@ rules:
       method: ai
 
   - id: AI-004
-    title: Personal agent settings are not committed
+    title: Agent configuration is not committed
     level: must-not
     status: proposed
     requirement: |
-      Personal agent files (`CLAUDE.local.md`, `.claude/settings.local.json`
-      and equivalents of other tools) are listed in `.gitignore` and never
-      committed. Shared settings (`.claude/settings.json`) may be committed
-      and do not grant unrestricted permissions such as `Bash(*)`.
-    rationale: Personal settings leak local paths and preferences, and broad permissions are unsafe for every contributor.
+      A repository commits only what every agent can use: `AGENTS.md`
+      (AI-001), the instruction files that import it (AI-002) and skills
+      (AI-005). The configuration of an agent, whatever the tool, is not
+      committed: settings, permissions, hooks, MCP servers and personal
+      instruction files stay in each contributor's own configuration. The
+      `.gitignore` of the templates ignores the configuration files of
+      common agents.
+    rationale: |
+      Agents share no configuration format, so committed configuration
+      would favor one tool and drift from the others. It would also apply
+      the same permissions and servers to every contributor using that
+      tool, and personal files leak local paths and preferences.
     check:
       method: automated
       layers: [ci, audit]
@@ -90,7 +97,7 @@ rules:
     level: should
     status: proposed
     requirement: |
-      Organization-wide skills and plugins come from `Cadoles/agent-skills`,
+      Organization-wide skills come from `Cadoles/agent-skills`,
       where they are reviewed like code. Project-specific skills live in
       `.agents/skills/<name>/` and go through normal review. For a tool
       that does not read this directory, a relative symbolic link points to
@@ -100,8 +107,8 @@ rules:
       Skills follow the Agent Skills standard. They may use options
       specific to one tool, as long as they also work without them.
 
-      MCP servers configured in the repository, whatever the tool (for
-      example `.mcp.json`), come from the allowlist in
+      MCP servers are not configured in repositories (AI-004). The servers
+      contributors may use are listed in the allowlist of
       `Cadoles/agent-skills`.
     rationale: |
       Skills and MCP servers execute with the contributor's permissions.

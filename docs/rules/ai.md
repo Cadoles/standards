@@ -2,14 +2,14 @@
 
 # AI agents
 
-Agent instruction files (AGENTS.md, CLAUDE.md and similar), agent configuration committed to repositories, and AI-assisted contributions.
+Agent instruction files (AGENTS.md, CLAUDE.md and similar), skills, agent configuration, and AI-assisted contributions.
 
 | Rule | Title | Level | Applies to |
 |---|---|---|---|
 | [AI-001](#ai-001) | AGENTS.md describes the project for agents | MUST | Repositories with maturity: stable, maintenance |
 | [AI-002](#ai-002) | Tool-specific files reference AGENTS.md | MUST | All repositories |
 | [AI-003](#ai-003) | No sensitive information in agent files | MUST NOT | All repositories |
-| [AI-004](#ai-004) | Personal agent settings are not committed | MUST NOT | All repositories |
+| [AI-004](#ai-004) | Agent configuration is not committed | MUST NOT | All repositories |
 | [AI-005](#ai-005) | Skills and MCP servers are vetted and portable | SHOULD | All repositories |
 | [AI-006](#ai-006) | Humans are accountable for AI-assisted contributions | MUST | All repositories |
 
@@ -76,14 +76,14 @@ to that tool. They never duplicate AGENTS.md content.
 | Checked by | ai (pull request CI, review), checker `agent-files` |
 | Fix | ai |
 
-Agent instruction files and committed agent configuration contain no
-secrets, internal hostnames or URLs, customer names, or personal data.
+Agent instruction files and skills contain no secrets, internal
+hostnames or URLs, customer names, or personal data.
 
 **Rationale.** These files are public and are also sent to third-party AI services.
 
 <a id="ai-004"></a>
 
-## AI-004: Personal agent settings are not committed
+## AI-004: Agent configuration is not committed
 
 | Property | Value |
 |---|---|
@@ -93,12 +93,18 @@ secrets, internal hostnames or URLs, customer names, or personal data.
 | Checked by | automated (pull request CI, org audit), checker `agent-files` |
 | Fix | auto |
 
-Personal agent files (`CLAUDE.local.md`, `.claude/settings.local.json`
-and equivalents of other tools) are listed in `.gitignore` and never
-committed. Shared settings (`.claude/settings.json`) may be committed
-and do not grant unrestricted permissions such as `Bash(*)`.
+A repository commits only what every agent can use: `AGENTS.md`
+([AI-001](#ai-001)), the instruction files that import it ([AI-002](#ai-002)) and skills
+([AI-005](#ai-005)). The configuration of an agent, whatever the tool, is not
+committed: settings, permissions, hooks, MCP servers and personal
+instruction files stay in each contributor's own configuration. The
+`.gitignore` of the templates ignores the configuration files of
+common agents.
 
-**Rationale.** Personal settings leak local paths and preferences, and broad permissions are unsafe for every contributor.
+**Rationale.** Agents share no configuration format, so committed configuration
+would favor one tool and drift from the others. It would also apply
+the same permissions and servers to every contributor using that
+tool, and personal files leak local paths and preferences.
 
 <a id="ai-005"></a>
 
@@ -112,7 +118,7 @@ and do not grant unrestricted permissions such as `Bash(*)`.
 | Checked by | automated (pull request CI, org audit), checker `agent-files` |
 | Fix | manual |
 
-Organization-wide skills and plugins come from `Cadoles/agent-skills`,
+Organization-wide skills come from `Cadoles/agent-skills`,
 where they are reviewed like code. Project-specific skills live in
 `.agents/skills/<name>/` and go through normal review. For a tool
 that does not read this directory, a relative symbolic link points to
@@ -122,8 +128,8 @@ skill is never copied.
 Skills follow the Agent Skills standard. They may use options
 specific to one tool, as long as they also work without them.
 
-MCP servers configured in the repository, whatever the tool (for
-example `.mcp.json`), come from the allowlist in
+MCP servers are not configured in repositories ([AI-004](#ai-004)). The servers
+contributors may use are listed in the allowlist of
 `Cadoles/agent-skills`.
 
 **Rationale.** Skills and MCP servers execute with the contributor's permissions.
