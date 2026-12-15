@@ -149,17 +149,28 @@ rules:
       hint: The shared CI workflow of the language runs it.
 
   - id: SEC-008
-    title: Known vulnerabilities in dependencies fail CI
+    title: Known vulnerabilities in dependencies block releases
     level: must
     status: proposed
     requirement: |
-      CI runs the vulnerability scanner of each language profile (for
-      example `govulncheck` for Go) and fails on vulnerabilities reachable
-      from the project code.
-    rationale: Stops known-vulnerable code from being merged or released.
+      The vulnerability scanner of the language profile (for example
+      `govulncheck` for Go) looks for vulnerabilities reachable from the
+      project code:
+
+      - on pull requests, as a check that is not required (CI-002);
+      - every day on `main`, where a failure is reported by the
+        organization audit;
+      - in the release workflow, which fails when it finds one.
+    rationale: |
+      Stops known-vulnerable code from being released, without blocking
+      unrelated work. The result of a scan changes when a vulnerability is
+      published, without any change of code, and the fix is often out of
+      the project's hands, such as a new release of the language
+      toolchain. Dependabot alerts (SEC-004) already report vulnerable
+      dependencies as soon as they are known.
     check:
       method: automated
-      layers: [ci]
+      layers: [ci, audit]
       checker: vuln-scan
     fix:
       method: manual

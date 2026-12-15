@@ -120,7 +120,7 @@ Vulnerability handling, supply chain and repository security features. Several G
 | [SEC-005](security.md#sec-005) | Secret scanning with push protection | MUST | Repositories with visibility: public |
 | [SEC-006](security.md#sec-006) | No secrets in the repository | MUST NOT | All repositories |
 | [SEC-007](security.md#sec-007) | Static security analysis | MUST | All repositories |
-| [SEC-008](security.md#sec-008) | Known vulnerabilities in dependencies fail CI | MUST | All repositories |
+| [SEC-008](security.md#sec-008) | Known vulnerabilities in dependencies block releases | MUST | All repositories |
 | [SEC-009](security.md#sec-009) | Workflows are hardened | MUST | All repositories |
 | [SEC-010](security.md#sec-010) | OpenSSF Scorecard | SHOULD | Repositories with visibility: public |
 | [SEC-011](security.md#sec-011) | Releases have provenance and an SBOM | MUST | Repositories with types: service, cli, library; maturity: stable, maintenance |
