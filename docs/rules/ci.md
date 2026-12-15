@@ -90,11 +90,12 @@ developers to bypass or disable it.
 | Checked by | automated (pull request CI, org audit), checker `shared-workflows` |
 | Fix | auto |
 
-Each workflow of `Cadoles/actions` is versioned on its own, with
-SemVer tags named after it, such as `ci-go/v1.2.0`, and a major tag,
-such as `ci-go/v1`, that each of its releases moves. Repositories
-reference a workflow by its major tag:
-`Cadoles/actions/.github/workflows/ci-go.yml@ci-go/v1`.
+Each workflow of `Cadoles/actions` is named after its subject, such
+as `go.yml` for the CI of the Go profile or `docker.yml` for
+container images, and versioned on its own, with SemVer tags named
+after it, such as `go/v1.2.0`, and a major tag, such as `go/v1`, that
+each of its releases moves. Repositories reference a workflow by its
+major tag: `Cadoles/actions/.github/workflows/go.yml@go/v1`.
 
 A workflow starts at `1.0.0`. Its versions do not depend on the
 maturity of `Cadoles/actions`, and [CI-007](#ci-007) does not apply to them.
