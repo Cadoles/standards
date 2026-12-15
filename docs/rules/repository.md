@@ -172,6 +172,9 @@ without reading.
 
 A tag ruleset protects `v*` tags: only the release workflow or
 maintainers can create them, and they cannot be moved or deleted.
+In `Cadoles/actions`, it protects the version tags of each workflow,
+such as `ci-go/v1.2.0`; its major tags, such as `ci-go/v1`, move with
+each release ([CI-003](ci.md#ci-003)).
 
 **Rationale.** Tags identify what users install. Moving one silently changes a release.
 

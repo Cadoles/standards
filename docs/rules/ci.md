@@ -89,14 +89,22 @@ developers to bypass or disable it.
 | Checked by | automated (pull request CI, org audit), checker `shared-workflows` |
 | Fix | auto |
 
-Repositories reference `Cadoles/actions` workflows by major tag
-(`@v1`). `Cadoles/actions` publishes SemVer releases, moves the major
-tag only through its release workflow, and protects its tags
-([REPO-007](repository.md#repo-007)).
+Each workflow of `Cadoles/actions` is versioned on its own, with
+SemVer tags named after it, such as `ci-go/v1.2.0`, and a major tag,
+such as `ci-go/v1`, that each of its releases moves. Repositories
+reference a workflow by its major tag:
+`Cadoles/actions/.github/workflows/ci-go.yml@ci-go/v1`.
+
+A workflow starts at `1.0.0`. Its versions do not depend on the
+maturity of `Cadoles/actions`, and [CI-007](#ci-007) does not apply to them.
+Version tags cannot be moved or deleted ([REPO-007](repository.md#repo-007)).
 
 **Rationale.** Projects get fixes without churn, and breaking changes need a
-deliberate upgrade. The tag is trusted because the repository is
-controlled by the organization.
+deliberate upgrade. One version per workflow lets a breaking change
+of one workflow leave the projects using the others alone. A major
+tag below 1 would promise nothing: a `0.y` release may break its
+callers. The tag is trusted because the repository is controlled by
+the organization.
 
 <a id="ci-004"></a>
 
@@ -170,6 +178,8 @@ result locally and in CI.
 An experimental repository that publishes releases uses only
 `0.y.z` versions. Releasing `1.0.0` declares the public API stable:
 the same change sets the maturity to `stable` in org-infra ([GEN-005](general.md#gen-005)).
+The workflows of `Cadoles/actions` are versioned on their own
+([CI-003](#ci-003)).
 
 **Rationale.** Semantic Versioning already says that `0.y.z` versions make no
 stability promise. Using it as the boundary gives experiments as much
