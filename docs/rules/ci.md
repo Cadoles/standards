@@ -49,10 +49,33 @@ workflows are the audited part of the CI.
 | Checked by | automated (GitHub settings, org audit), checker `required-checks` |
 | Fix | auto |
 
-Pull requests to `main` run at least: conformance, lint, tests and
-build, and these are required status checks in the `main` ruleset.
+Pull requests to `main` run the baseline CI, whose jobs are required
+status checks in the integrity ruleset of `main` ([REPO-005](repository.md#repo-005)):
 
-**Rationale.** Nothing reaches `main` without passing the same gates.
+- `conformance`: the conformance tool checks the repository against
+  these standards.
+- `lint`: `make lint`, which checks formatting ([DEV-003](development.md#dev-003)) and runs
+  the linter ([DEV-004](development.md#dev-004)) and the security analyzer ([SEC-007](security.md#sec-007)).
+- `test`: `make test`.
+- `build`: `make build`.
+
+Repositories with a language profile call its shared CI workflow
+([CI-001](#ci-001)) from a job named `ci`, so their required checks are
+`ci / conformance`, `ci / lint`, `ci / test` and `ci / build`.
+Repositories without a profile name their own jobs after the same
+targets.
+
+Projects may add jobs and require them. A required check depends
+only on the content of the pull request: checks whose result changes
+over time without a change of code, such as vulnerability scans
+([SEC-008](security.md#sec-008)) or link checks, run but are not required.
+
+**Rationale.** Nothing reaches `main` without passing the same gates. The same check
+names in every repository let org-infra require them without a list
+per repository, and a renamed job cannot leave every pull request
+waiting for a check that never runs. A required check that fails for
+a reason outside the pull request blocks unrelated work, and teaches
+developers to bypass or disable it.
 
 <a id="ci-003"></a>
 

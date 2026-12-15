@@ -13,7 +13,7 @@ Vulnerability handling, supply chain and repository security features. Several G
 | [SEC-005](#sec-005) | Secret scanning with push protection | MUST | Repositories with visibility: public |
 | [SEC-006](#sec-006) | No secrets in the repository | MUST NOT | All repositories |
 | [SEC-007](#sec-007) | Static security analysis | MUST | All repositories |
-| [SEC-008](#sec-008) | Known vulnerabilities in dependencies fail CI | MUST | All repositories |
+| [SEC-008](#sec-008) | Known vulnerabilities in dependencies block releases | MUST | All repositories |
 | [SEC-009](#sec-009) | Workflows are hardened | MUST | All repositories |
 | [SEC-010](#sec-010) | OpenSSF Scorecard | SHOULD | Repositories with visibility: public |
 | [SEC-011](#sec-011) | Releases have provenance and an SBOM | MUST | Repositories with types: service, cli, library; maturity: stable, maintenance |
@@ -179,21 +179,31 @@ the same tools work on private repositories.
 
 <a id="sec-008"></a>
 
-## SEC-008: Known vulnerabilities in dependencies fail CI
+## SEC-008: Known vulnerabilities in dependencies block releases
 
 | Property | Value |
 |---|---|
 | Level | **MUST** |
 | Status | proposed |
 | Applies to | All repositories |
-| Checked by | automated (pull request CI), checker `vuln-scan` |
+| Checked by | automated (pull request CI, org audit), checker `vuln-scan` |
 | Fix | manual |
 
-CI runs the vulnerability scanner of each language profile (for
-example `govulncheck` for Go) and fails on vulnerabilities reachable
-from the project code.
+The vulnerability scanner of the language profile (for example
+`govulncheck` for Go) looks for vulnerabilities reachable from the
+project code:
 
-**Rationale.** Stops known-vulnerable code from being merged or released.
+- on pull requests, as a check that is not required ([CI-002](ci.md#ci-002));
+- every day on `main`, where a failure is reported by the
+  organization audit;
+- in the release workflow, which fails when it finds one.
+
+**Rationale.** Stops known-vulnerable code from being released, without blocking
+unrelated work. The result of a scan changes when a vulnerability is
+published, without any change of code, and the fix is often out of
+the project's hands, such as a new release of the language
+toolchain. Dependabot alerts ([SEC-004](#sec-004)) already report vulnerable
+dependencies as soon as they are known.
 
 <a id="sec-009"></a>
 
