@@ -137,7 +137,7 @@ How projects build, test and release, using the shared workflows of Cadoles/acti
 | [CI-003](ci.md#ci-003) | Shared workflows are referenced by major version | MUST | All repositories |
 | [CI-004](ci.md#ci-004) | Workflows are linted | MUST | All repositories |
 | [CI-005](ci.md#ci-005) | Semantic versioning and automated releases | MUST | Repositories with maturity: stable, maintenance |
-| [CI-006](ci.md#ci-006) | CI is reproducible locally | MUST | All repositories |
+| [CI-006](ci.md#ci-006) | Shared workflows run the baseline checks | MUST | All repositories |
 | [CI-007](ci.md#ci-007) | Experimental repositories release only 0.y.z versions | MUST | Repositories with maturity: experimental |
 
 ## [Development](development.md)

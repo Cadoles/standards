@@ -36,16 +36,17 @@ rules:
 
       - `conformance`: the conformance tool checks the repository against
         these standards.
-      - `lint`: `make lint`, which checks formatting (DEV-003) and runs
-        the linter (DEV-004) and the security analyzer (SEC-007).
-      - `test`: `make test`.
-      - `build`: `make build`.
+      - `lint`: checks formatting (DEV-003) and runs the linter (DEV-004)
+        and the security analyzer (SEC-007).
+      - `test`: runs the tests.
+      - `build`: builds the project.
 
       Repositories with a language profile call its shared CI workflow
       (CI-001) from a job named `ci`, so their required checks are
-      `ci / conformance`, `ci / lint`, `ci / test` and `ci / build`.
-      Repositories without a profile name their own jobs after the same
-      targets.
+      `ci / conformance`, `ci / lint`, `ci / test` and `ci / build`; the
+      workflow runs these checks itself (CI-006). Repositories without a
+      profile name their own jobs after the same targets, and call `make
+      lint`, `make test` and `make build`.
 
       Projects may add jobs and require them. A required check depends
       only on the content of the pull request: checks whose result changes
@@ -128,14 +129,25 @@ rules:
       - https://semver.org/
 
   - id: CI-006
-    title: CI is reproducible locally
+    title: Shared workflows run the baseline checks
     level: must
     status: proposed
     requirement: |
-      CI jobs call the standard project tasks (DEV-002) rather than
-      inlining build logic, so that `lint`, `test` and `build` give the same
-      result locally and in CI.
-    rationale: Contributors can fix a failing check without guessing what CI does.
+      The shared CI workflow of a language profile runs the baseline
+      checks itself, with the commands and the shared configurations of
+      the profile, at the version of the workflow: a project cannot weaken
+      them. Inputs of the workflow may add context, such as build tags,
+      never remove a check.
+
+      The `lint`, `test` and `build` targets of the project (DEV-002) run
+      the same commands with the same configurations, so that a failing
+      check can be reproduced locally; templates provide them. Checks
+      specific to a project, such as integration tests, run in jobs of the
+      project next to the shared workflow (CI-001).
+    rationale: |
+      Every project passes the same checks, whatever its Makefile says,
+      and a green `ci / lint` means the same thing everywhere. Contributors
+      can still fix a failing check without guessing what CI does.
     check:
       method: ai
       layers: [review]

@@ -11,7 +11,7 @@ How projects build, test and release, using the shared workflows of Cadoles/acti
 | [CI-003](#ci-003) | Shared workflows are referenced by major version | MUST | All repositories |
 | [CI-004](#ci-004) | Workflows are linted | MUST | All repositories |
 | [CI-005](#ci-005) | Semantic versioning and automated releases | MUST | Repositories with maturity: stable, maintenance |
-| [CI-006](#ci-006) | CI is reproducible locally | MUST | All repositories |
+| [CI-006](#ci-006) | Shared workflows run the baseline checks | MUST | All repositories |
 | [CI-007](#ci-007) | Experimental repositories release only 0.y.z versions | MUST | Repositories with maturity: experimental |
 
 <a id="ci-001"></a>
@@ -54,16 +54,17 @@ status checks in the integrity ruleset of `main` ([REPO-005](repository.md#repo-
 
 - `conformance`: the conformance tool checks the repository against
   these standards.
-- `lint`: `make lint`, which checks formatting ([DEV-003](development.md#dev-003)) and runs
-  the linter ([DEV-004](development.md#dev-004)) and the security analyzer ([SEC-007](security.md#sec-007)).
-- `test`: `make test`.
-- `build`: `make build`.
+- `lint`: checks formatting ([DEV-003](development.md#dev-003)) and runs the linter ([DEV-004](development.md#dev-004))
+  and the security analyzer ([SEC-007](security.md#sec-007)).
+- `test`: runs the tests.
+- `build`: builds the project.
 
 Repositories with a language profile call its shared CI workflow
 ([CI-001](#ci-001)) from a job named `ci`, so their required checks are
-`ci / conformance`, `ci / lint`, `ci / test` and `ci / build`.
-Repositories without a profile name their own jobs after the same
-targets.
+`ci / conformance`, `ci / lint`, `ci / test` and `ci / build`; the
+workflow runs these checks itself ([CI-006](#ci-006)). Repositories without a
+profile name their own jobs after the same targets, and call `make
+lint`, `make test` and `make build`.
 
 Projects may add jobs and require them. A required check depends
 only on the content of the pull request: checks whose result changes
@@ -147,7 +148,7 @@ history, which computes the version, the tag and the release notes
 
 <a id="ci-006"></a>
 
-## CI-006: CI is reproducible locally
+## CI-006: Shared workflows run the baseline checks
 
 | Property | Value |
 |---|---|
@@ -157,11 +158,21 @@ history, which computes the version, the tag and the release notes
 | Checked by | ai (review) |
 | Fix | ai |
 
-CI jobs call the standard project tasks ([DEV-002](development.md#dev-002)) rather than
-inlining build logic, so that `lint`, `test` and `build` give the same
-result locally and in CI.
+The shared CI workflow of a language profile runs the baseline
+checks itself, with the commands and the shared configurations of
+the profile, at the version of the workflow: a project cannot weaken
+them. Inputs of the workflow may add context, such as build tags,
+never remove a check.
 
-**Rationale.** Contributors can fix a failing check without guessing what CI does.
+The `lint`, `test` and `build` targets of the project ([DEV-002](development.md#dev-002)) run
+the same commands with the same configurations, so that a failing
+check can be reproduced locally; templates provide them. Checks
+specific to a project, such as integration tests, run in jobs of the
+project next to the shared workflow ([CI-001](#ci-001)).
+
+**Rationale.** Every project passes the same checks, whatever its Makefile says,
+and a green `ci / lint` means the same thing everywhere. Contributors
+can still fix a failing check without guessing what CI does.
 
 <a id="ci-007"></a>
 

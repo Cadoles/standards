@@ -70,7 +70,8 @@ the targets. The same names are used whatever the language.
 
 The Makefile is used as a plain command runner, not as a build system.
 Templates provide a starter Makefile with `.PHONY` declarations and a
-self-documenting `help` target, so projects only fill in the commands.
+self-documenting `help` target, whose `lint`, `test` and `build`
+targets run the commands of the shared CI workflow ([CI-006](ci.md#ci-006)).
 Task, just and other task runners are not used.
 
 **Rationale.** Contributors, CI and AI agents use the same commands in every project,
@@ -105,9 +106,11 @@ fails on unformatted code.
 | Checked by | automated (pull request CI), checker `lint` |
 | Fix | ai |
 
-Code passes the linter of its language profile using the shared
-configuration from `configs/<language>/`. A project may only tighten
-it; disabling a rule for a whole project is an exception ([GEN-004](general.md#gen-004)).
+Code passes the linter of its language profile with the shared
+configuration from `configs/<language>/`, which the shared CI
+workflow applies ([CI-006](ci.md#ci-006)): projects do not keep a copy of it. A
+project may add a stricter configuration, run in a job of its own;
+disabling a rule for a whole project is an exception ([GEN-004](general.md#gen-004)).
 Inline suppressions carry a justification comment.
 
 **Rationale.** Same quality bar across projects, and fixes to the config benefit all.
